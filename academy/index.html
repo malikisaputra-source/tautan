@@ -43,6 +43,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .hero-label i{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff;color:var(--biru)}
 .hero h1{font-weight:800;font-size:clamp(40px,7.4vw,84px);line-height:1.02;letter-spacing:-.04em;margin:24px auto 20px;max-width:900px}
 .hero h1 .grad{color:#fff;background:linear-gradient(90deg,#A9B6FF,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-hook{margin:0 auto 10px;font-size:clamp(19px,2.4vw,24px);font-weight:600;color:#fff;max-width:640px;line-height:1.4}.hero-hook b{color:#C9D1FF;font-weight:800}
 .hero-sub{margin:0 auto;font-size:19px;color:rgba(255,255,255,.78);max-width:600px}
 .hero-aksi{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
 /* panggung kartu melayang */
@@ -120,6 +121,10 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .hasil-teks h3{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0 0 14px}
 .hasil-teks p{margin:0;color:var(--abu)}
 /* siapa */
+.jalur{display:grid;grid-template-columns:1fr 1fr;gap:14px}.jalur .kartu{padding:26px}.jalur h3{font-size:22px;margin:10px 0 12px;line-height:1.3}.jalur ul{margin:0;padding-left:18px;color:var(--abu)}.jalur .sorot ul{color:inherit}.jalur li{margin:6px 0}
+.bisa{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}.bisa span{background:#fff;border:1px solid var(--garis);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600}
+.hitung{display:inline-block;margin-top:10px;background:#FFF1E8;color:#B5400F;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+@media (max-width:760px){.jalur{grid-template-columns:1fr}}
 .siapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .siapa .kartu{padding:24px}
 .siapa b{display:block;font-size:19px;margin:14px 0 8px}
@@ -379,10 +384,10 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .hero h1 .kilau{background:linear-gradient(100deg,#A9B6FF 0%,#fff 35%,#7FE7FF 50%,#fff 65%,#A9B6FF 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:naikKata 1.1s cubic-bezier(.16,1,.3,1) both,kilau 5s linear 1.2s infinite}
 .hero h1 .kt:nth-child(3)>.kilau{animation-delay:.16s,1.2s}.hero h1 .kt:nth-child(4)>.kilau{animation-delay:.24s,1.2s}
 @keyframes kilau{to{background-position:-250% 0}}
-.hero .hero-label,.hero .hero-sub,.hero .kelas1{animation:munculHalus .9s cubic-bezier(.16,1,.3,1) both}
-.hero .hero-label{animation-delay:.05s}.hero .hero-sub{animation-delay:.45s}.hero .kelas1{animation-delay:.65s}
+.hero .hero-label,.hero .hero-hook,.hero .hero-sub,.hero .kelas1{animation:munculHalus .9s cubic-bezier(.16,1,.3,1) both}
+.hero .hero-label{animation-delay:.05s}.hero .hero-hook,.hero .hero-sub{animation-delay:.45s}.hero .kelas1{animation-delay:.65s}
 @keyframes munculHalus{from{opacity:0;transform:translateY(18px)}}
-@media (prefers-reduced-motion:reduce){.hero h1 .kt>span,.hero h1 .kilau,.hero .hero-label,.hero .hero-sub,.hero .kelas1{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .kt>span,.hero h1 .kilau,.hero .hero-label,.hero .hero-hook,.hero .hero-sub,.hero .kelas1{animation:none}}
 </style>
 </head>
 <body>
@@ -395,11 +400,13 @@ a{color:inherit}img,video{display:block;max-width:100%}
 <section class="hero"><canvas id="orbit" aria-hidden="true"></canvas><div class="wrap">
   <p class="hero-label mono"><i>Rakn Academy</i><span>AI for Business Ecosystem</span></p>
   <h1 id="judul-hero"><span class="kt"><span>AI</span></span> <span class="kt"><span>untuk</span></span> <span class="kt"><span class="grad kilau">ekosistem</span></span> <span class="kt"><span class="grad kilau">bisnismu.</span></span></h1>
+  <p class="hero-hook">Capek bikin konten tiap hari? <b>Pulang bawa tim AI yang mengerjakannya.</b></p>
   <p class="hero-sub">Kelas praktik membangun tim AI agent, dashboard, dan tools untuk kreator, agency, dan pemilik bisnis.</p>
   <div class="kelas1">
     <p class="kelas1-label"><span>KELAS PERTAMA</span><span data-k="labelHero"></span></p>
     <h2>Bangun tim AI agency-mu sendiri</h2>
     <p>Kelas offline 6 jam. Pulang bawa tim AI agent yang bikin konten sampai siap posting, plus dashboard alur kerja &amp; 1 tool buatan sendiri.</p>
+    <p class="hitung" data-hitung hidden></p>
     <div class="hero-aksi"><a class="btn btn-putih" data-wa href="#">Daftar via WhatsApp →</a><a class="btn btn-kaca" href="#alur">Lihat alur kelas</a></div>
   </div>
   <div class="panggung" id="panggung" aria-hidden="true">
@@ -420,7 +427,18 @@ a{color:inherit}img,video{display:block;max-width:100%}
 <div class="pita" aria-hidden="true"><div class="pita-isi"><span>Strategi</span><span>Motion Designer</span><span>Copywriter</span><span>Publisher</span><span>Brief → Video → Caption → Jadwal</span><span>Strategi</span><span>Motion Designer</span><span>Copywriter</span><span>Publisher</span><span>Brief → Video → Caption → Jadwal</span></div></div>
 
 <section class="bagian"><div class="wrap">
-  <div class="kepala muncul"><p class="mono">01 · Alur kelas</p><h2>Dari brief sampai dashboard, <em class="grad">dalam 3 babak.</em></h2></div>
+  <div class="kepala muncul"><p class="mono">01 · Untuk siapa</p><h2>Pilih jalurmu, <em class="grad">pulang bawa hasilnya.</em></h2></div>
+  <div class="jalur muncul anak">
+    <div class="kartu sorot"><p class="mono">Jalur kreator &amp; agency</p><h3>"Capek bikin konten tiap hari."</h3>
+      <ul><li>1 brief jadi naskah, video 9:16, dan caption</li><li>Publisher siapkan posting, tinggal kamu setujui</li><li>Tool ide &amp; hook atau laporan bulanan klien</li></ul></div>
+    <div class="kartu"><p class="mono">Jalur pebisnis &amp; UMKM</p><h3>"Promosi jalan, tanpa nambah admin."</h3>
+      <ul><li>Konten promosi produkmu dibuat tim AI</li><li>Dashboard alur kerja: konten, jadwal, produk</li><li>Tool kecil: rekap order, katalog, balasan CS</li></ul></div>
+  </div>
+  <div class="bisa muncul"><span>✓ Tidak perlu bisa coding</span><span>✓ Laptop Mac/Windows biasa cukup</span><span>✓ Dipandu langsung saat praktik</span><span>✓ Pulang dengan hasil jadi, bukan cuma catatan</span></div>
+</div></section>
+
+<section class="bagian"><div class="wrap">
+  <div class="kepala muncul"><p class="mono">02 · Alur kelas</p><h2>Dari brief sampai dashboard, <em class="grad">dalam 3 babak.</em></h2></div>
 
   <div class="alur muncul" id="alur" aria-roledescription="carousel" aria-label="Alur kelas 3 babak">
     <div class="alur-layar">
@@ -454,20 +472,11 @@ a{color:inherit}img,video{display:block;max-width:100%}
 </div></section>
 
 <section class="bagian" id="hasil"><div class="wrap">
-  <div class="kepala muncul"><p class="mono">02 · Hasil</p><h2>Satu brief masuk, <em class="grad">video jadi</em> keluar.</h2></div>
+  <div class="kepala muncul"><p class="mono">03 · Hasil</p><h2>Satu brief masuk, <em class="grad">video jadi</em> keluar.</h2></div>
   <div class="hasil">
     <div class="hp-wrap muncul"><div class="hp"><video src="teknokita.mp4" poster="teknokita.jpg" autoplay muted loop playsinline preload="metadata"></video></div><p class="hp-ket"><span class="fiktif">klien fiktif</span>TeknoKita · tips laptop</p></div>
     <div class="hasil-teks muncul"><h3>Dibuat tim AI agent dari satu brief.</h3><p>Ini contoh hasil uji agent yang kita pakai di kelas. Klien contoh fiktif, tanpa data klien asli. Di kelas, kamu membuat versimu sendiri.</p></div>
     <div class="hp-wrap muncul"><div class="hp"><video src="kopi-lereng.mp4" poster="kopi-lereng.jpg" autoplay muted loop playsinline preload="metadata"></video></div><p class="hp-ket"><span class="fiktif">klien fiktif</span>Kopi Lereng · edukasi produk</p></div>
-  </div>
-</div></section>
-
-<section class="bagian"><div class="wrap">
-  <div class="kepala muncul"><p class="mono">03 · Untuk siapa</p><h2>Cocok kalau kamu…</h2></div>
-  <div class="siapa muncul anak">
-    <div class="kartu sorot"><span class="t">01</span><b>Kreator</b><p>Mau rutin posting tanpa begadang edit tiap hari, plus punya tool ide &amp; hook sendiri.</p></div>
-    <div class="kartu"><span class="t">02</span><b>Agency</b><p>Pegang banyak klien dan butuh dashboard alur kerja + tool brief &amp; laporan klien.</p></div>
-    <div class="kartu"><span class="t">03</span><b>Business owner</b><p>Mengurus konten usaha sendiri dan ingin tool kecil: rekap order, katalog, balasan CS.</p></div>
   </div>
 </div></section>
 
@@ -484,6 +493,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
       <li>Bangun <b style="display:inline;font-size:inherit">dashboard alur kerja</b> dari Google Sheet (status konten, jadwal, klien/produk), bisa dibuka di HP.</li>
       <li>Bikin <b style="display:inline;font-size:inherit">1 tool sendiri</b> untuk pekerjaan paling merepotkan: generator brief klien, laporan bulanan, ide &amp; hook, rekap order harian, atau template balasan CS.</li>
       <li>Story Instagram + showcase hasil.</li></ol></article>
+    <p style="grid-column:1/-1;text-align:center;margin:6px 0 0"><a class="btn btn-isi" href="modul-rakn-academy.pdf" download>Unduh modul (PDF) ↓</a></p>
   </div>
 </div></section>
 
@@ -506,7 +516,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
     <p class="mono">Tiket · <span data-k="batchNama"></span></p>
     <div class="harga" data-k="harga"></div>
     <p style="margin:0">untuk 2 sesi (total 6 jam)</p>
-    <p data-k="promo" hidden style="margin:8px 0 0;color:var(--oranye)"></p>
+    <p data-k="promo" hidden style="margin:8px 0 0;color:var(--oranye)"></p><p class="hitung" data-hitung hidden></p>
     <div class="sobek"></div>
     <dl>
       <div><dt>Tanggal</dt><dd data-k="tglPendek"></dd></div>
@@ -627,6 +637,15 @@ const KELAS = {
   };
   document.querySelectorAll("[data-k]").forEach((el) => { if (isi[el.dataset.k] != null) el.textContent = isi[el.dataset.k]; });
   const promo = [K.ebAktif && `Harga early bird sampai ${K.earlyBird.label} · normal ${rp(K.hargaNormal)}`, K.rombongan3 && `Rombongan 3 orang: ${rp(K.rombongan3)}/orang`].filter(Boolean);
+  let sisaKursi = null;
+  const tulisHitung = () => {
+    const bag = [];
+    if (K.ebAktif) { const ms = new Date(K.earlyBird.sampai + "T23:59:59+07:00") - new Date(), h = Math.floor(ms / 864e5), j = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+      bag.push(`Early bird ${rp(K.earlyBird.harga)} berakhir ${h ? h + " hari " : ""}${j} jam${h ? "" : " " + m + " menit"} lagi`); }
+    if (sisaKursi !== null) bag.push(`sisa ${sisaKursi} kursi`);
+    document.querySelectorAll("[data-hitung]").forEach((el) => { el.textContent = "⏳ " + bag.join(" · "); el.hidden = !bag.length; });
+  };
+  tulisHitung(); setInterval(tulisHitung, 60000);
   const pEl = document.querySelector('[data-k="promo"]'); if (promo.length) { pEl.textContent = promo.join(" · "); pEl.hidden = false; }
   document.getElementById("batch").innerHTML = K.batch.map((b) => `<div class="batch kartu">
     <div class="tgl"><b>${b.tgl}</b><small>${b.bulan}</small></div>
@@ -717,7 +736,7 @@ const KELAS = {
     const rpc = (f, body) => fetch(SB + "/rest/v1/rpc/" + f, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const form = document.getElementById("form-daftar"), galat = document.getElementById("df-galat"), sukses = document.getElementById("df-sukses"), kursiEl = document.getElementById("kursi-isi");
     document.querySelectorAll("[data-wa]").forEach((a) => { a.href = "#daftar"; a.removeAttribute("target"); a.textContent = a.textContent.replace(/via WhatsApp/i, "sekarang").replace(/^Daftar$/, "Daftar"); });
-    rpc("kursi_academy", { p_batch: B.nama }).then((r) => (r.ok ? r.json() : null)).then((n) => { if (typeof n === "number") { n += B.tambahan || 0; kursiEl.textContent = `${n}/${K.kursiMaks} kursi terisi · minimal ${K.kursiMin} agar kelas berjalan`; kursiEl.hidden = false; const bar = document.querySelector(`[data-bar="${B.nama}"]`); if (bar) bar.querySelectorAll("i").forEach((i, k) => i.classList.toggle("isi", k < n)); const ts = document.querySelector(`[data-terisi="${B.nama}"]`); if (ts) ts.textContent = `${n}/${K.kursiMaks} kursi terisi`; } }).catch(() => {});
+    rpc("kursi_academy", { p_batch: B.nama }).then((r) => (r.ok ? r.json() : null)).then((n) => { if (typeof n === "number") { n += B.tambahan || 0; sisaKursi = Math.max(0, K.kursiMaks - n); tulisHitung(); kursiEl.textContent = `${n}/${K.kursiMaks} kursi terisi · minimal ${K.kursiMin} agar kelas berjalan`; kursiEl.hidden = false; const bar = document.querySelector(`[data-bar="${B.nama}"]`); if (bar) bar.querySelectorAll("i").forEach((i, k) => i.classList.toggle("isi", k < n)); const ts = document.querySelector(`[data-terisi="${B.nama}"]`); if (ts) ts.textContent = `${n}/${K.kursiMaks} kursi terisi`; } }).catch(() => {});
 
     document.getElementById("df-rek").addEventListener("click", (e) => { const b = e.target.closest(".df-salin"); if (!b) return; navigator.clipboard?.writeText(b.dataset.norek).then(() => { b.textContent = "Tersalin ✓"; setTimeout(() => (b.textContent = "Salin"), 1600); }).catch(() => {}); });
 
