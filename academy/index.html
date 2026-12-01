@@ -173,7 +173,9 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .kursi{margin-top:16px}
 .kursi-bar{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:10px}
 .kursi-bar i{height:8px;border-radius:3px;background:#E3E7F3}
-.kursi-bar i.min{background:var(--biru)}
+.kursi-bar i.isi{background:var(--biru)}
+.kursi-bar i.penuh{background:#e5484d}
+.status.merah{background:#FDE8E8;color:#e5484d}.status.merah::before{background:#e5484d;animation:none}
 .status{font-family:var(--mono);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#E3F7EE;color:var(--hijau);text-transform:uppercase;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
 .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hijau);animation:kedip 1.6s infinite}
 @keyframes kedip{50%{opacity:.3}}
@@ -598,7 +600,7 @@ const KELAS = {
   jam: "09.00–16.00 WIB", jamPagi: "09.00–12.00", jamSiang: "13.00–16.00",   // 1 hari penuh, istirahat 12.00–13.00
   batch: [
     { nama: "Batch 1", hari: "Sabtu", tanggal: "19 Desember 2026", tgl: "19", bulan: "Des 2026", batas: "", status: "penuh" },
-    { nama: "Batch 2", hari: "Minggu", tanggal: "20 Desember 2026", tgl: "20", bulan: "Des 2026", batas: "15 Desember 2026", status: "buka" },
+    { nama: "Batch 2", hari: "Minggu", tanggal: "20 Desember 2026", tgl: "20", bulan: "Des 2026", batas: "15 Desember 2026", status: "buka", tambahan: 1 }  // tambahan = pendaftar lewat WA (di luar form),
   ],
   harga: 799000, earlyBird: { harga: 599000, sampai: "2026-12-06", label: "6 Desember 2026" },  // lewat tanggal ini otomatis harga normal
   rombongan3: null,     // null = disembunyikan
@@ -628,10 +630,10 @@ const KELAS = {
   const pEl = document.querySelector('[data-k="promo"]'); if (promo.length) { pEl.textContent = promo.join(" · "); pEl.hidden = false; }
   document.getElementById("batch").innerHTML = K.batch.map((b) => `<div class="batch kartu">
     <div class="tgl"><b>${b.tgl}</b><small>${b.bulan}</small></div>
-    <div><h3>${b.nama} · ${b.hari}, ${b.tanggal}${b.status === "penuh" ? ' <span style="background:#e5484d;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;vertical-align:middle">PENUH</span>' : ""}</h3><p>${K.jam} · ${K.kota} · ${K.tempat}</p>${b.batas ? `<p>Batas daftar: ${b.batas}</p>` : ""}
-      <div class="kursi"><span class="mono" style="font-size:11px;color:var(--abu)">${K.kursiMaks} kursi · minimal ${K.kursiMin} agar kelas berjalan</span>
-      <div class="kursi-bar">${Array.from({ length: K.kursiMaks }, (_, i) => `<i class="${i < K.kursiMin ? "min" : ""}"></i>`).join("")}</div></div></div>
-    <span class="status">${b.status}</span></div>`).join("");
+    <div><h3>${b.nama} · ${b.hari}, ${b.tanggal}</h3><p>${K.jam} · ${K.kota} · ${K.tempat}</p>${b.batas ? `<p>Batas daftar: ${b.batas}</p>` : ""}
+      <div class="kursi"><span class="mono" style="font-size:11px;color:var(--abu)">${b.status === "penuh" ? `${K.kursiMaks}/${K.kursiMaks} kursi terisi · penuh` : `<span data-terisi="${b.nama}">${K.kursiMaks} kursi</span> · minimal ${K.kursiMin} agar kelas berjalan`}</span>
+      <div class="kursi-bar" data-bar="${b.nama}">${Array.from({ length: K.kursiMaks }, () => `<i class="${b.status === "penuh" ? "isi penuh" : ""}"></i>`).join("")}</div></div></div>
+    <span class="status${b.status === "penuh" ? " merah" : ""}">${b.status}</span></div>`).join("");
   const wa = "62" + K.waDaftar.replace(/^0/, "");
   const pesan = `Halo Maliki, aku mau daftar ${K.akademi} – ${K.judul} ${B.nama} (${B.tanggal}). Nama: `;
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = `https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`; a.target = "_blank"; a.rel = "noopener"; });
@@ -715,7 +717,7 @@ const KELAS = {
     const rpc = (f, body) => fetch(SB + "/rest/v1/rpc/" + f, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const form = document.getElementById("form-daftar"), galat = document.getElementById("df-galat"), sukses = document.getElementById("df-sukses"), kursiEl = document.getElementById("kursi-isi");
     document.querySelectorAll("[data-wa]").forEach((a) => { a.href = "#daftar"; a.removeAttribute("target"); a.textContent = a.textContent.replace(/via WhatsApp/i, "sekarang").replace(/^Daftar$/, "Daftar"); });
-    rpc("kursi_academy", { p_batch: B.nama }).then((r) => (r.ok ? r.json() : null)).then((n) => { if (typeof n === "number") { kursiEl.textContent = `${n}/${K.kursiMaks} kursi terisi · minimal ${K.kursiMin} agar kelas berjalan`; kursiEl.hidden = false; } }).catch(() => {});
+    rpc("kursi_academy", { p_batch: B.nama }).then((r) => (r.ok ? r.json() : null)).then((n) => { if (typeof n === "number") { n += B.tambahan || 0; kursiEl.textContent = `${n}/${K.kursiMaks} kursi terisi · minimal ${K.kursiMin} agar kelas berjalan`; kursiEl.hidden = false; const bar = document.querySelector(`[data-bar="${B.nama}"]`); if (bar) bar.querySelectorAll("i").forEach((i, k) => i.classList.toggle("isi", k < n)); const ts = document.querySelector(`[data-terisi="${B.nama}"]`); if (ts) ts.textContent = `${n}/${K.kursiMaks} kursi terisi`; } }).catch(() => {});
 
     document.getElementById("df-rek").addEventListener("click", (e) => { const b = e.target.closest(".df-salin"); if (!b) return; navigator.clipboard?.writeText(b.dataset.norek).then(() => { b.textContent = "Tersalin ✓"; setTimeout(() => (b.textContent = "Salin"), 1600); }).catch(() => {}); });
 
