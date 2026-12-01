@@ -135,6 +135,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .tur-layar video{display:block;width:100%;aspect-ratio:16/9;background:#070B4F;object-fit:contain}
 .tur-ket{text-align:center;color:var(--abu);font-size:14.5px;margin:12px auto 0;max-width:640px}
 @media (max-width:760px){.tur-layar{max-width:360px}.tur-layar video{aspect-ratio:9/16}.tur-tab button{flex:1 1 30%;padding:8px 10px;font-size:13.5px}}
+.sesi .out{display:block;width:fit-content;margin-top:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E3F7EE;color:#0B6B45}.sesi .sorot .out{background:rgba(255,255,255,.16);color:#fff}
 .siapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .siapa .kartu{padding:24px}
 .siapa b{display:block;font-size:19px;margin:14px 0 8px}
@@ -415,7 +416,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
   <div class="kelas1">
     <p class="kelas1-label"><span>KELAS PERTAMA</span><span data-k="labelHero"></span></p>
     <h2>Bangun tim AI agency-mu sendiri</h2>
-    <p>Kelas offline 6 jam. Pulang bawa tim AI agent yang bikin konten sampai siap posting, plus dashboard alur kerja &amp; 1 tool buatan sendiri.</p>
+    <p>Kelas offline 6 jam. Pulang bawa tim AI agent yang bikin konten sampai siap posting, plus dashboard bisnis harian atau tool ide &amp; hook buatanmu sendiri.</p>
     <p class="hitung" data-hitung hidden></p>
     <div class="hero-aksi"><a class="btn btn-putih" data-wa href="#">Daftar via WhatsApp →</a><a class="btn btn-kaca" href="#alur">Lihat alur kelas</a></div>
   </div>
@@ -506,15 +507,14 @@ a{color:inherit}img,video{display:block;max-width:100%}
   <div class="kepala muncul"><p class="mono">05 · Materi</p><h2>Dua sesi, <em class="grad">langsung praktik.</em></h2></div>
   <div class="sesi">
     <article class="kartu muncul"><div class="angka">SESI 01</div><h3>Bikin</h3><span class="jam" data-k="jam1"></span><ol data-lipat="Lihat isi sesi">
-      <li>Petakan kerja kontenmu: apa yang bisa diserahkan ke agent.</li>
-      <li>Brief + referensi gaya supaya hasil sesuai selera.</li>
-      <li>Susun tim 4 agent: Strategi, Motion Designer, Copywriter, Publisher.</li>
-      <li>Agent membuat naskah, video, dan caption.</li></ol></article>
+      <li>Petakan kerja kontenmu, isi brief + referensi gaya. <span class="out">Hasil: brief siap dikerjakan agent</span></li>
+      <li>Susun tim 4 agent: Strategi, Copywriter, Motion Designer, Publisher. <span class="out">Hasil: folder tim agency-mu</span></li>
+      <li>Agent mengerjakan brief-mu. <span class="out">Hasil: naskah + video 9:16 + caption</span></li></ol></article>
     <article class="kartu sorot muncul"><div class="angka">SESI 02</div><h3>Posting, Dashboard &amp; Tools</h3><span class="jam" data-k="jam2"></span><ol data-lipat="Lihat isi sesi">
-      <li>Revisi video lewat agent; Publisher menyiapkan posting dan <mark>berhenti minta persetujuanmu</mark> sebelum dijadwalkan.</li>
-      <li>Bangun <b style="display:inline;font-size:inherit">dashboard alur kerja</b> dari Google Sheet (status konten, jadwal, klien/produk), bisa dibuka di HP.</li>
-      <li>Bikin <b style="display:inline;font-size:inherit">1 tool sesuai jalurmu</b>: pebisnis membuat <b style="display:inline;font-size:inherit">dashboard bisnis harian</b> untuk cek alur usaha tiap hari; kreator membuat <b style="display:inline;font-size:inherit">tool ide &amp; hook</b>.</li>
-      <li>Story Instagram + showcase hasil.</li></ol></article>
+      <li>Revisi video lewat agent; Publisher menyiapkan posting dan <mark>berhenti minta persetujuanmu</mark>. <span class="out">Hasil: konten siap tayang</span></li>
+      <li><b style="display:inline;font-size:inherit">Pebisnis</b>: bangun dashboard dari Google Sheet untuk cek order, produksi, konten, dan kas tiap hari. <span class="out">Hasil: dashboard bisnis harian, bisa dibuka di HP</span></li>
+      <li><b style="display:inline;font-size:inherit">Kreator &amp; agency</b>: bikin tool yang mengubah 1 topik jadi daftar ide konten + hook pembuka. <span class="out">Hasil: tool ide &amp; hook milikmu</span></li>
+      <li>Pamerkan hasilmu. <span class="out">Hasil: Story Instagram + showcase</span></li></ol></article>
     <p style="grid-column:1/-1;text-align:center;margin:6px 0 0"><a class="btn btn-isi" href="modul-rakn-academy.pdf" download>Unduh modul (PDF) ↓</a></p>
   </div>
 </div></section>
@@ -529,8 +529,8 @@ a{color:inherit}img,video{display:block;max-width:100%}
       <li><span>✓</span>Lembar langkah untuk diulang di rumah</li>
       <li><span>✓</span>Sertifikat</li>
       <li><span>✓</span>Story-mu di-repost ke @malikisaputra</li>
-      <li><span>✓</span>Dashboard workflow milikmu</li>
-      <li><span>✓</span>1 tool buatan sendiri</li>
+      <li><span>✓</span>Dashboard bisnis harian (pebisnis)</li>
+      <li><span>✓</span>Tool ide &amp; hook (kreator &amp; agency)</li>
       <li><span>✓</span>Rekap materi H+1</li>
     </ul>
   </div>
@@ -628,7 +628,7 @@ const KELAS = {
   akademi: "Rakn Academy",
   judul: "Tim AI Agency: dari Konten sampai Posting",
   kota: "Bogor",
-  tempat: "Lokasi diumumkan ke peserta",                // [USULAN]
+  tempat: "Lokasi diumumkan di grup peserta",                // [USULAN]
   jam: "09.00–16.00 WIB", jamPagi: "09.00–12.00", jamSiang: "13.00–16.00",   // 1 hari penuh, istirahat 12.00–13.00
   batch: [
     { nama: "Batch 1", hari: "Sabtu", tanggal: "19 Desember 2026", tgl: "19", bulan: "Des 2026", batas: "", status: "penuh" },
