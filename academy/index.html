@@ -595,10 +595,14 @@ const KELAS = {
   judul: "Tim AI Agency: dari Konten sampai Posting",
   kota: "Bogor",
   tempat: "Lokasi diumumkan ke peserta",                // [USULAN]
-  hari: "Sabtu–Minggu", jam: "09.00–12.30 WIB",
-  batch: [{ nama: "Batch 1", tanggal: "19–20 Desember 2026", tgl: "19–20", bulan: "Des 2026", batas: "15 Desember 2026", status: "buka" }],
-  harga: 499000, earlyBird: null, rombongan3: null,     // null = disembunyikan
-  kursiMin: 10, kursiMaks: 15,
+  jam: "09.00–16.00 WIB", jamPagi: "09.00–12.00", jamSiang: "13.00–16.00",   // 1 hari penuh, istirahat 12.00–13.00
+  batch: [
+    { nama: "Batch 1", hari: "Sabtu", tanggal: "19 Desember 2026", tgl: "19", bulan: "Des 2026", batas: "", status: "penuh" },
+    { nama: "Batch 2", hari: "Minggu", tanggal: "20 Desember 2026", tgl: "20", bulan: "Des 2026", batas: "15 Desember 2026", status: "buka" },
+  ],
+  harga: 799000, earlyBird: { harga: 599000, sampai: "2026-12-06", label: "6 Desember 2026" },  // lewat tanggal ini otomatis harga normal
+  rombongan3: null,     // null = disembunyikan
+  kursiMin: 10, kursiMaks: 30,
   waDaftar: "08563230232",
   bayar: [
     { bank: "Bank Jago Syariah", norek: "508696565856", nama: "Maliki Febriantono Saputra" },
@@ -608,22 +612,23 @@ const KELAS = {
 };
 /* ================================================ */
 (() => {
-  const K = KELAS, B = K.batch[0], rp = (n) => "Rp" + n.toLocaleString("id-ID");
+  const K = KELAS; K.hargaNormal = K.harga; K.ebAktif = !!(K.earlyBird && new Date() <= new Date(K.earlyBird.sampai + "T23:59:59+07:00")); if (K.ebAktif) K.harga = K.earlyBird.harga;
+  const B = K.batch.find((b) => b.status === "buka") || K.batch[0], rp = (n) => "Rp" + n.toLocaleString("id-ID");
   const kursi = `Kelas berjalan bila minimal ${K.kursiMin} peserta${B.batas ? " sampai " + B.batas : ""}. Jika kurang, kamu bisa pindah ke jadwal berikutnya atau uang kembali penuh. Maks. ${K.kursiMaks} kursi.`;
   const isi = {
     labelHero: `${B.nama} · offline · ${K.kota} · ${B.tanggal}`,
     maksAngka: K.kursiMaks, maksAngka2: K.kursiMaks + " orang", harga: rp(K.harga), harga2: rp(K.harga),
-    batchNama: B.nama, tglPendek: `${K.hari}, ${B.tanggal}`, jamPendek: K.jam, kota: K.kota,
-    kursiPendek: `min. ${K.kursiMin} · maks. ${K.kursiMaks}`, jam1: `HARI 1 · ${K.hari.split("–")[0].toUpperCase()} · ${K.jam}`,
-    jam2: `HARI 2 · ${(K.hari.split("–")[1] || "").toUpperCase()} · ${K.jam}`, kursi, kursi2: kursi,
-    ringkas: `${B.tanggal} · ${K.kota} · 2 sesi × 3 jam · ${rp(K.harga)}`,
+    batchNama: B.nama, tglPendek: `${B.hari}, ${B.tanggal}`, jamPendek: K.jam, kota: K.kota,
+    kursiPendek: `min. ${K.kursiMin} · maks. ${K.kursiMaks}`, jam1: `PAGI · ${K.jamPagi}`,
+    jam2: `SIANG · ${K.jamSiang}`, kursi, kursi2: kursi,
+    ringkas: `${B.tanggal} · ${K.kota} · 1 hari (2 sesi × 3 jam) · ${rp(K.harga)}`,
   };
   document.querySelectorAll("[data-k]").forEach((el) => { if (isi[el.dataset.k] != null) el.textContent = isi[el.dataset.k]; });
-  const promo = [K.earlyBird && `Early bird: ${rp(K.earlyBird)}`, K.rombongan3 && `Rombongan 3 orang: ${rp(K.rombongan3)}/orang`].filter(Boolean);
+  const promo = [K.ebAktif && `Harga early bird sampai ${K.earlyBird.label} · normal ${rp(K.hargaNormal)}`, K.rombongan3 && `Rombongan 3 orang: ${rp(K.rombongan3)}/orang`].filter(Boolean);
   const pEl = document.querySelector('[data-k="promo"]'); if (promo.length) { pEl.textContent = promo.join(" · "); pEl.hidden = false; }
   document.getElementById("batch").innerHTML = K.batch.map((b) => `<div class="batch kartu">
     <div class="tgl"><b>${b.tgl}</b><small>${b.bulan}</small></div>
-    <div><h3>${b.nama} · ${K.hari}</h3><p>${K.jam} · ${K.kota} · ${K.tempat}</p>${b.batas ? `<p>Batas daftar: ${b.batas}</p>` : ""}
+    <div><h3>${b.nama} · ${b.hari}, ${b.tanggal}${b.status === "penuh" ? ' <span style="background:#e5484d;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;vertical-align:middle">PENUH</span>' : ""}</h3><p>${K.jam} · ${K.kota} · ${K.tempat}</p>${b.batas ? `<p>Batas daftar: ${b.batas}</p>` : ""}
       <div class="kursi"><span class="mono" style="font-size:11px;color:var(--abu)">${K.kursiMaks} kursi · minimal ${K.kursiMin} agar kelas berjalan</span>
       <div class="kursi-bar">${Array.from({ length: K.kursiMaks }, (_, i) => `<i class="${i < K.kursiMin ? "min" : ""}"></i>`).join("")}</div></div></div>
     <span class="status">${b.status}</span></div>`).join("");
