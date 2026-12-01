@@ -127,6 +127,14 @@ a{color:inherit}img,video{display:block;max-width:100%}
 @media (max-width:760px){.jalur{grid-template-columns:1fr}}
 .peserta{display:grid;grid-template-columns:1fr 1fr;gap:14px}.peserta figure{margin:0;padding:10px;overflow:hidden}.peserta img{width:100%;border-radius:12px;border:1px solid var(--garis)}.peserta figcaption{padding:12px 6px 4px;font-size:14.5px;color:var(--abu)}.peserta figcaption b{display:block;color:var(--teks);font-size:17px}
 @media (max-width:760px){.peserta{grid-template-columns:1fr}}
+.tur-tab{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.tur-tab button{font:inherit;cursor:pointer;border:1px solid var(--garis);background:#fff;color:var(--teks);border-radius:16px;padding:10px 18px;font-weight:700;font-size:15px;text-align:left}
+.tur-tab button small{display:block;font-weight:500;font-size:12px;color:var(--abu)}
+.tur-tab button[aria-selected="true"]{background:var(--biru);color:#fff;border-color:var(--biru)}.tur-tab button[aria-selected="true"] small{color:rgba(255,255,255,.8)}
+.tur-layar{background:#070B4F;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(5,10,80,.5);max-width:1000px;margin:0 auto}
+.tur-layar video{display:block;width:100%;aspect-ratio:16/9;background:#070B4F}
+.tur-ket{text-align:center;color:var(--abu);font-size:14.5px;margin:12px auto 0;max-width:640px}
+@media (max-width:760px){.tur-layar{max-width:360px}.tur-layar video{aspect-ratio:9/16}.tur-tab button{flex:1 1 30%;padding:8px 10px;font-size:13.5px}}
 .siapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .siapa .kartu{padding:24px}
 .siapa b{display:block;font-size:19px;margin:14px 0 8px}
@@ -482,12 +490,16 @@ a{color:inherit}img,video{display:block;max-width:100%}
   </div>
 </div></section>
 <section class="bagian" id="peserta"><div class="wrap">
-  <div class="kepala muncul"><p class="mono">04 · Hasil peserta</p><h2>Dibangun peserta, <em class="grad">bukan sekadar contoh.</em></h2></div>
-  <div class="peserta muncul anak">
-    <figure class="kartu"><img src="peserta-manageros.jpg" alt="ManagerOS: dashboard profil, jadwal, klien, dan invoice untuk MC dan trainer" loading="lazy"><figcaption><b>ManagerOS</b>Dashboard bisnis untuk MC &amp; trainer: profil, jadwal, klien, invoice.</figcaption></figure>
-    <figure class="kartu"><img src="peserta-panggungmc.jpg" alt="PanggungMC: situs direktori MC dengan form ajukan profil" loading="lazy"><figcaption><b>PanggungMC</b>Situs direktori MC lengkap dengan form pendaftaran, dibuat saat sesi.</figcaption></figure>
+  <div class="kepala muncul"><p class="mono">04 · Bukti nyata</p><h2>Dashboard yang dibangun <em class="grad">bareng AI.</em></h2></div>
+  <div class="tur muncul">
+    <div class="tur-tab" role="tablist">
+      <button type="button" role="tab" data-tur="lapor" aria-selected="true">Imagiive Lapor<small>dashboard milik Maliki</small></button>
+      <button type="button" role="tab" data-tur="leads">Leads Dashboard<small>dashboard milik Maliki</small></button>
+      <button type="button" role="tab" data-tur="mc">PanggungMC<small>hasil peserta private class</small></button>
+    </div>
+    <div class="tur-layar"><video id="tur-video" muted playsinline controls preload="none"></video></div>
+    <p class="tur-ket" id="tur-ket"></p>
   </div>
-  <p class="catatan muncul" style="text-align:center">Karya Donni Adhi Krishna, peserta private class bersama Maliki (29 Nov 2026). Ditampilkan dengan izin.</p>
 </div></section>
 
 <section class="bagian"><div class="wrap">
@@ -793,6 +805,22 @@ const KELAS = {
     el.after(wadah);
   });
 
+
+  /* === video tur dashboard (versi HP / laptop otomatis) === */
+  (() => {
+    const v = document.getElementById("tur-video"); if (!v) return;
+    const KET = { lapor: "Imagiive Lapor: laporan harian, tugas, kasbon, tender, KPI, dan rekap untuk pimpinan. Data contoh fiktif.",
+      leads: "Leads Dashboard: antrean keputusan, pipeline klien, keuangan, invoice, dan laporan otomatis. Data contoh fiktif.",
+      mc: "PanggungMC: situs direktori MC karya Donni Adhi Krishna, dibuat saat private class bersama Maliki." };
+    const hp = matchMedia("(max-width:760px)");
+    let pilih = "lapor";
+    const pasang = (main) => { v.src = `tur/${pilih}${hp.matches ? "-hp" : ""}.mp4`; v.poster = `tur/${pilih}${hp.matches ? "-hp" : ""}.jpg`; document.getElementById("tur-ket").textContent = KET[pilih]; if (main) v.play().catch(() => {}); };
+    document.querySelectorAll("[data-tur]").forEach((b) => b.addEventListener("click", () => {
+      pilih = b.dataset.tur; document.querySelectorAll("[data-tur]").forEach((x) => x.setAttribute("aria-selected", String(x === b))); pasang(true); }));
+    hp.addEventListener("change", () => pasang(false));
+    pasang(false);
+    new IntersectionObserver((es, o) => es.forEach((x) => { if (x.isIntersecting) { v.play().catch(() => {}); o.disconnect(); } }), { threshold: .4 }).observe(v);
+  })();
   /* === orbit ekosistem bisnis di hero === */
   (() => {
     const cv = document.getElementById("orbit"); if (!cv) return;
