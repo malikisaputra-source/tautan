@@ -496,7 +496,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
     <div class="tur-tab" role="tablist">
       <button type="button" role="tab" data-tur="lapor" aria-selected="true">Imagiive Lapor<small>dashboard milik Maliki</small></button>
       <button type="button" role="tab" data-tur="leads">Leads Dashboard<small>dashboard milik Maliki</small></button>
-      <button type="button" role="tab" data-tur="mc">PanggungMC<small>hasil peserta private class</small></button>
+      <button type="button" role="tab" data-tur="mc">PanggungMC<small>dibangun bareng peserta private class</small></button>
     </div>
     <div class="tur-layar"><video id="tur-video" muted playsinline controls preload="none"></video></div>
     <p class="tur-ket" id="tur-ket"></p>
@@ -810,7 +810,7 @@ const KELAS = {
     const v = document.getElementById("tur-video"); if (!v) return;
     const KET = { lapor: "Imagiive Lapor: laporan harian, tugas, kasbon, tender, KPI, dan rekap untuk pimpinan. Data contoh fiktif.",
       leads: "Leads Dashboard: antrean keputusan, pipeline klien, keuangan, invoice, dan laporan otomatis. Data contoh fiktif.",
-      mc: "PanggungMC: situs direktori MC karya Donni Adhi Krishna, dibuat saat private class bersama Maliki." };
+      mc: "PanggungMC: situs direktori MC dari ide Donni Adhi Krishna (MC), dibangun bareng saat private class bersama Maliki." };
     const hp = matchMedia("(max-width:760px)");
     let pilih = "lapor";
     const pasang = (main) => { v.src = `tur/${pilih}${hp.matches ? "-hp" : ""}.mp4`; v.poster = `tur/${pilih}${hp.matches ? "-hp" : ""}.jpg`; document.getElementById("tur-ket").textContent = KET[pilih]; if (main) v.play().catch(() => {}); };
