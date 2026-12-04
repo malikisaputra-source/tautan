@@ -399,6 +399,41 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .hero .hero-label{animation-delay:.05s}.hero .hero-hook,.hero .hero-sub{animation-delay:.45s}.hero .kelas1{animation-delay:.65s}
 @keyframes munculHalus{from{opacity:0;transform:translateY(18px)}}
 @media (prefers-reduced-motion:reduce){.hero h1 .kt>span,.hero h1 .kilau,.hero .hero-label,.hero .hero-hook,.hero .hero-sub,.hero .kelas1{animation:none}}
+/* workflow peserta v2 */
+.wf{position:relative;overflow:hidden;border-radius:32px;color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);padding:clamp(22px,4.5vw,56px);background:radial-gradient(520px 360px at 0% 0%,rgba(91,107,255,.45),transparent 70%),radial-gradient(600px 420px at 100% 100%,rgba(54,227,255,.16),transparent 70%),#060A3A;box-shadow:0 40px 80px -40px rgba(7,11,79,.7)}
+.wf::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(circle at 70% 50%,#000 20%,transparent 80%);pointer-events:none}
+.wf>*{position:relative}
+.wf-live{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#9FEFFF;display:inline-flex;align-items:center;gap:8px}
+.wf-live i{width:8px;height:8px;border-radius:50%;background:#36E3FF;box-shadow:0 0 10px #36E3FF;animation:wfKedip 1.4s infinite}@keyframes wfKedip{50%{opacity:.25}}
+.wf-no{font-family:var(--mono);font-weight:600;font-size:clamp(56px,8vw,96px);line-height:1;margin:18px 0 6px;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#8E9BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wf-no small{font-size:.32em;color:#6D78C9;-webkit-text-fill-color:#6D78C9;letter-spacing:0}
+.wf-sesi{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#8E9BFF;margin:0}
+.wf-judul{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 8px}
+.wf-desc{color:#B9C1F0;font-size:16px;margin:0;min-height:52px}
+.wf-hasil{margin-top:22px;border-radius:20px;padding:18px 20px;display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#FFC24B,#FF9F43);color:#1B1300;box-shadow:0 20px 44px -16px rgba(255,170,60,.65)}
+.wf-hasil em{font-style:normal;font-size:34px;line-height:1;flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.35)}
+.wf-hasil small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:.7}
+.wf-hasil b{display:block;font-size:19px;line-height:1.25}
+.wf-ganti{animation:wfMasuk .55s cubic-bezier(.2,.8,.2,1)}@keyframes wfMasuk{from{opacity:0;transform:translateY(12px)}}
+.wf-bar{display:flex;gap:6px;margin-top:22px}.wf-bar span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}.wf-bar span i{display:block;height:100%;width:0;background:#36E3FF}
+.wf-bar span.isi i{width:100%}.wf-bar span.jalan i{animation:wfIsi var(--d) linear forwards}@keyframes wfIsi{to{width:100%}}
+.wf-peta{position:relative;aspect-ratio:4/3;align-self:center}
+.wf-peta svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wf-jalur{fill:none;stroke:rgba(255,255,255,.12);stroke-width:2;stroke-dasharray:4 6}
+.wf-nyala{fill:none;stroke:url(#wfG);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px #36E3FF);transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+.wf-t{--s:68px;position:absolute;transform:translate(-50%,calc(var(--s) / -2));display:grid;justify-items:center;gap:8px;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:0;width:120px}
+.wf-t span{width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;font-size:clamp(22px,2.4vw,30px);background:#0B1150;border:1.5px solid rgba(160,175,255,.3);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.wf-t b{font-size:13px;font-weight:700;color:#8E9BFF;line-height:1.25;text-align:center;transition:color .3s}
+.wf-t.lewat span{background:linear-gradient(135deg,#2B3BF0,#5B6BFF);border-color:transparent}
+.wf-t.lewat b{color:#C9D0FF}
+.wf-t.aktif span{background:#fff;border-color:#fff;transform:scale(1.18);box-shadow:0 0 0 8px rgba(54,227,255,.18),0 0 40px 6px rgba(54,227,255,.5)}
+.wf-t.aktif b{color:#fff}
+.wf-t:focus-visible span{outline:2px solid #36E3FF;outline-offset:4px}
+.wf-kit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.wf-kit p{margin:0 6px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#FFC24B}
+.wf-kit span{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+@media (max-width:860px){.wf{grid-template-columns:1fr}.wf-peta{aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}.wf-t{width:84px;--s:50px}.wf-t b{font-size:11.5px}.wf-desc{min-height:0}}
+@media (prefers-reduced-motion:reduce){.wf-nyala{transition:none}.wf-ganti{animation:none}}
 </style>
 </head>
 <body>
@@ -520,6 +555,20 @@ a{color:inherit}img,video{display:block;max-width:100%}
   </div>
 </div></section>
 
+<section class="bagian" id="workflow"><div class="wrap">
+  <div class="kepala muncul"><p class="mono">Workflow peserta</p><h2>8 langkah, <em class="grad">8 hasil milikmu.</em></h2></div>
+  <div class="wf muncul" id="wf">
+    <div class="wf-info">
+      <span class="wf-live"><i></i>RAKN ACADEMY · WORKFLOW</span>
+      <div class="wf-no"><span id="wf-no">01</span><small> / 08</small></div>
+      <div class="wf-teks" id="wf-teks"><p class="wf-sesi" id="wf-sesi"></p><h3 class="wf-judul" id="wf-judul"></h3><p class="wf-desc" id="wf-desc"></p>
+      <div class="wf-hasil"><em id="wf-ikon"></em><div><small>HASIL MILIKMU</small><b id="wf-hasil"></b></div></div></div>
+      <div class="wf-bar" id="wf-bar"></div>
+    </div>
+    <div class="wf-peta" id="wf-peta"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wfG" x1="0" x2="1"><stop offset="0" stop-color="#36E3FF"/><stop offset="1" stop-color="#8E9BFF"/></linearGradient></defs><path class="wf-jalur" d="M50 80 H350 C410 80 410 220 350 220 H50"/><path class="wf-nyala" id="wf-nyala" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M50 80 H350 C410 80 410 220 350 220 H50"/></svg></div>
+    <div class="wf-kit"><p>+ JUGA DIBAWA PULANG</p><span>📦 Paket starter</span><span>🧭 Lembar langkah</span><span>🗂️ Rekap H+1</span><span>💬 Grup WA sejak DP</span><span>🎓 Sertifikat</span></div>
+  </div>
+</div></section>
 <section class="bagian"><div class="wrap duo">
   <div>
     <div class="kepala muncul"><p class="mono">06 · Benefit</p><h2>Yang kamu <em class="grad">bawa pulang</em></h2></div>
@@ -869,6 +918,26 @@ const KELAS = {
     document.querySelectorAll(".muncul").forEach((el) => io.observe(el));
   } else document.querySelectorAll(".muncul").forEach((el) => el.classList.add("tampil"));
 })();
+</script>
+
+<script>
+(function(){var w=document.getElementById("wf");if(!w)return;
+var S=[["Tool ide & hook","Starter diubah Claude Code jadi tool ide & hook untuk niche bisnismu.","Tool ide & hook milikmu","💡"],["Brief konten","Pakai tool-nya, pilih 1 ide terbaik, jadikan brief.","Brief siap dikerjakan","📝"],["Tim 4 agent","Susun Strategi, Copywriter, Motion Designer, dan Publisher.","Folder tim agency-mu","🤖"],["Agent bikin konten","Tim agent mengerjakan brief-mu sampai jadi.","Naskah + video 9:16 + caption","🎬"],["Revisi & siap posting","Revisi lewat agent. Publisher berhenti dan minta persetujuanmu.","Konten siap tayang","✅"],["Dashboard","Dashboard bisnis harian atau papan produksi konten dari datamu.","Dashboard milikmu","📊"],["Online-kan","Dashboard di-online-kan supaya bisa dibuka dari HP.","Link dashboard di HP","📱"],["Pamerkan","Bagikan hasilmu ke Story Instagram.","Story IG + repost @malikisaputra","🚀"]];
+var POS=[[12.5,26.7],[37.5,26.7],[62.5,26.7],[87.5,26.7],[87.5,73.3],[62.5,73.3],[37.5,73.3],[12.5,73.3]],PCT=[0,13,26,39,61,74,87,100],D=2800;
+var peta=document.getElementById("wf-peta"),bar=document.getElementById("wf-bar"),T=[],B=[],cur=0,timer=null,diam=matchMedia("(prefers-reduced-motion: reduce)").matches;
+S.forEach(function(s,i){var t=document.createElement("button");t.type="button";t.className="wf-t";t.style.left=POS[i][0]+"%";t.style.top=POS[i][1]+"%";t.setAttribute("aria-label","Langkah "+(i+1)+": "+s[0]);
+var a=document.createElement("span");a.textContent=s[3];var b=document.createElement("b");b.textContent=s[0];t.appendChild(a);t.appendChild(b);t.onclick=function(){go(i,true)};peta.appendChild(t);T.push(t);
+var g=document.createElement("span");g.appendChild(document.createElement("i"));bar.appendChild(g);B.push(g)});
+bar.style.setProperty("--d",D+"ms");
+function $(id){return document.getElementById(id)}
+function go(i,manual){cur=i;var s=S[i];$("wf-no").textContent=String(i+1).padStart(2,"0");$("wf-sesi").textContent=i<4?"SESI 01 · IDE & BIKIN":"SESI 02 · POSTING & PANTAU";$("wf-judul").textContent=s[0];$("wf-desc").textContent=s[1];$("wf-hasil").textContent=s[2];$("wf-ikon").textContent=s[3];
+var k=$("wf-teks");k.classList.remove("wf-ganti");void k.offsetWidth;if(!diam)k.classList.add("wf-ganti");
+T.forEach(function(t,j){t.classList.toggle("aktif",j==i);t.classList.toggle("lewat",j<i)});
+B.forEach(function(g,j){g.className=j<i?"isi":(j==i&&!diam?"jalan":(j==i?"isi":""));});
+$("wf-nyala").setAttribute("stroke-dashoffset",100-PCT[i]);
+clearTimeout(timer);if(!diam)timer=setTimeout(function(){go((cur+1)%8)},manual?D*2:D)}
+go(0);clearTimeout(timer);
+if(!diam)new IntersectionObserver(function(e){if(e[0].isIntersecting)go(cur);else clearTimeout(timer)},{threshold:.35}).observe(w)})();
 </script>
 </body>
 </html>
