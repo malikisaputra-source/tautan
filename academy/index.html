@@ -526,7 +526,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
     <ul class="benefit muncul anak" data-lipat="Lihat semua benefit" data-tampil="3">
       <li><span>✓</span>Tempat &amp; konsumsi</li>
       <li><span>✓</span>Paket starter: template video, resep 4 agent, template Story</li>
-      <li><span>✓</span>Grup WA sejak daftar</li>
+      <li><span>✓</span>Grup WA peserta sejak DP</li>
       <li><span>✓</span>Lembar langkah untuk diulang di rumah</li>
       <li><span>✓</span>Sertifikat</li>
       <li><span>✓</span>Story-mu di-repost ke @malikisaputra</li>
@@ -539,6 +539,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
     <p class="mono">Tiket · <span data-k="batchNama"></span></p>
     <div class="harga" data-k="harga"></div>
     <p style="margin:0">untuk 2 sesi (total 6 jam)</p>
+    <p class="dp-info" style="margin:8px 0 0;font-weight:700">DP <span data-k="dp"></span> untuk amankan kursi · sisa <span data-k="sisa"></span> dibayar di kelas · setelah DP langsung masuk grup peserta</p>
     <p data-k="promo" hidden style="margin:8px 0 0;color:var(--oranye)"></p><p class="hitung" data-hitung hidden></p>
     <div class="sobek"></div>
     <dl>
@@ -547,7 +548,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
       <div><dt>Kota</dt><dd data-k="kota"></dd></div>
       <div><dt>Kursi</dt><dd data-k="kursiPendek"></dd></div>
     </dl>
-    <a class="btn" data-wa href="#">Ambil kursi →</a>
+    <a class="btn" data-wa href="#">DP Rp100rb, amankan kursi →</a>
     <small>Wajib langganan Claude Pro (biaya di luar harga kelas).</small>
   </aside>
 </div></section>
@@ -602,18 +603,18 @@ a{color:inherit}img,video{display:block;max-width:100%}
         <label><input type="radio" name="langganan" value="Claude Pro: akan berlangganan"><span>Akan berlangganan sebelum hari H</span></label></div></fieldset>
     </div>
     <p class="df-galat" id="df-galat" role="alert" hidden></p>
-    <button class="btn" type="submit">Daftar &amp; lanjut konfirmasi →</button>
-    <p class="df-catatan">Setelah daftar, kamu mendapat info rekening untuk transfer, lalu kirim bukti transfer lewat WhatsApp. Datamu hanya dipakai untuk kelas ini.</p>
+    <button class="btn" type="submit">Daftar &amp; lanjut bayar DP →</button>
+    <p class="df-catatan">Setelah daftar, kamu mendapat info rekening untuk transfer DP Rp100rb, lalu kirim buktinya lewat WhatsApp. Setelah DP, kamu langsung masuk grup peserta. Pelunasan dibayar di lokasi kelas. Datamu hanya dipakai untuk kelas ini.</p>
   </form>
   <div class="daftar df-sukses" id="df-sukses" hidden>
     <p class="mono">PENDAFTARAN TERCATAT</p>
     <h3>Nomor daftarmu <b id="df-kode"></b></h3>
-    <p>Transfer biaya kelas ke rekening di bawah, lalu kirim bukti transfernya lewat WhatsApp.</p>
+    <p>Transfer DP ke rekening di bawah untuk mengunci kursimu, lalu kirim buktinya lewat WhatsApp. Setelah DP dikonfirmasi, kamu langsung masuk grup peserta. Sisa <b id="df-sisa"></b> dibayar di lokasi kelas.</p>
     <div class="df-bayar">
-      <div class="df-nominal"><span>Total</span><b id="df-total"></b></div>
+      <div class="df-nominal"><span>DP</span><b id="df-total"></b></div>
       <div id="df-rek"></div>
     </div>
-    <a class="btn" id="df-wa" target="_blank" rel="noopener" href="#">Kirim bukti transfer via WhatsApp →</a>
+    <a class="btn" id="df-wa" target="_blank" rel="noopener" href="#">Kirim bukti DP via WhatsApp →</a>
   </div>
 </div></section>
 </main>
@@ -633,7 +634,7 @@ const KELAS = {
     { nama: "Batch 1", hari: "Sabtu", tanggal: "19 Desember 2026", tgl: "19", bulan: "Des 2026", batas: "", status: "penuh" },
     { nama: "Batch 2", hari: "Minggu", tanggal: "20 Desember 2026", tgl: "20", bulan: "Des 2026", batas: "15 Desember 2026", status: "buka", tambahan: 1 }  // tambahan = pendaftar lewat WA (di luar form),
   ],
-  harga: 799000, earlyBird: { harga: 599000, sampai: "2026-12-06", label: "6 Desember 2026" },  // lewat tanggal ini otomatis harga normal
+  harga: 799000, dp: 100000, earlyBird: { harga: 599000, sampai: "2026-12-06", label: "6 Desember 2026" },  // lewat tanggal ini otomatis harga normal
   rombongan3: null,     // null = disembunyikan
   kursiMin: 10, kursiMaks: 30,
   waDaftar: "08563230232",
@@ -650,7 +651,7 @@ const KELAS = {
   const kursi = `Kelas berjalan bila minimal ${K.kursiMin} peserta${B.batas ? " sampai " + B.batas : ""}. Jika kurang, kamu bisa pindah ke jadwal berikutnya atau uang kembali penuh. Maks. ${K.kursiMaks} kursi.`;
   const isi = {
     labelHero: `${B.nama} · offline · ${K.kota} · ${B.tanggal}`,
-    maksAngka: K.kursiMaks, maksAngka2: K.kursiMaks + " orang", harga: rp(K.harga), harga2: rp(K.harga),
+    maksAngka: K.kursiMaks, maksAngka2: K.kursiMaks + " orang", harga: rp(K.harga), harga2: rp(K.harga), dp: rp(K.dp), sisa: rp(K.harga - K.dp),
     batchNama: B.nama, tglPendek: `${B.hari}, ${B.tanggal}`, jamPendek: K.jam, kota: K.kota,
     kursiPendek: `min. ${K.kursiMin} · maks. ${K.kursiMaks}`, jam1: `PAGI · ${K.jamPagi}`,
     jam2: `SIANG · ${K.jamSiang}`, kursi, kursi2: kursi,
@@ -774,10 +775,10 @@ const KELAS = {
       const tb = form.querySelector("button"); tb.disabled = true; tb.textContent = "Menyimpan…";
       let kode = "";
       try { const r = await rpc("daftar_academy", { p_batch: B.nama, p_nama: d.nama, p_wa: d.wa, p_email: d.email, p_peran: d.peran, p_laptop: d.laptop, p_langganan: d.langganan }); if (r.ok) kode = await r.json(); } catch (_) {}
-      const pesan = `Halo Maliki, aku sudah daftar ${K.akademi} ${B.nama} (${B.tanggal}).\n` + (kode ? `No. daftar: ${kode}\n` : "") + `Nama: ${d.nama}\nWA: ${d.wa}\nEmail: ${d.email}\nSebagai: ${d.peran} · Laptop: ${d.laptop} · ${d.langganan}\n\nBerikut bukti transfer ${rp(K.harga)}:`;
+      const pesan = `Halo Maliki, aku sudah daftar ${K.akademi} ${B.nama} (${B.tanggal}).\n` + (kode ? `No. daftar: ${kode}\n` : "") + `Nama: ${d.nama}\nWA: ${d.wa}\nEmail: ${d.email}\nSebagai: ${d.peran} · Laptop: ${d.laptop} · ${d.langganan}\n\nBerikut bukti transfer DP ${rp(K.dp)} (sisa ${rp(K.harga - K.dp)} dibayar di kelas):`;
       const url = `https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`;
       document.getElementById("df-kode").textContent = kode || "(dikirim lewat WA)";
-      document.getElementById("df-total").textContent = rp(K.harga);
+      document.getElementById("df-total").textContent = rp(K.dp); document.getElementById("df-sisa").textContent = rp(K.harga - K.dp);
       document.getElementById("df-rek").innerHTML = K.bayar.map((b, i) => `<dl class="df-rek"><div><dt>Bank</dt><dd>${b.bank}</dd></div><div><dt>No. rekening</dt><dd><b>${b.norek}</b><button type="button" class="df-salin" data-norek="${b.norek}">Salin</button></dd></div><div><dt>Atas nama</dt><dd>${b.nama}</dd></div></dl>`).join('<p class="df-atau">atau</p>');
       document.getElementById("df-wa").href = url;
       form.hidden = true; sukses.hidden = false; sukses.scrollIntoView({ behavior: "smooth", block: "center" });
