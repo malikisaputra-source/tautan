@@ -357,7 +357,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .daftar .btn{white-space:normal;text-align:center;line-height:1.3;padding:12px 18px}
 .daftar .btn[disabled]{opacity:.6;cursor:wait}
 .df-galat{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#FFECEC;color:#B42318;font-size:14px}
-.df-voucher summary,.df-langsung summary{cursor:pointer;color:var(--biru);font-weight:600;font-size:14.5px;margin-top:2px}.df-voucher input{margin-top:10px;width:100%;text-transform:uppercase}.df-langsung{margin-top:16px}.df-langsung summary{text-align:center}
+.df-voucher summary,.df-langsung summary{cursor:pointer;color:var(--biru);font-weight:600;font-size:14.5px;margin-top:2px}.df-voucher input{margin-top:10px;width:100%;text-transform:uppercase}.df-langsung{margin-top:16px}.df-v-info{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--abu)}.df-v-info.ok{color:var(--hijau)}.df-v-hasil{margin-top:10px!important;padding:8px 12px;border-radius:10px;background:#E3F7EE;color:var(--hijau)!important;font-weight:600}.df-langsung summary{text-align:center}
 .df-catatan{margin:12px 0 0;font-size:12.5px;color:var(--abu);text-align:center}
 .df-sukses{text-align:center}.df-sukses .mono{color:var(--hijau);font-size:12px;margin:0 0 6px}
 .df-sukses h3{margin:0 0 8px;font-size:24px}.df-sukses h3 b{color:var(--biru);white-space:nowrap}
@@ -641,7 +641,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
       <label>Nama<input name="nama" required minlength="2" maxlength="80" autocomplete="name"></label>
       <label>Nomor WhatsApp<input name="wa" required inputmode="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+ ]{9,16}" autocomplete="tel"></label>
       <label class="df-lebar">Email <small>(opsional)</small><input name="email" type="email" maxlength="120" autocomplete="email"></label>
-      <details class="df-lebar df-voucher"><summary>Punya kode voucher?</summary><input name="voucher" maxlength="30" autocapitalize="characters" placeholder="mis. RAKAN200" aria-label="Kode voucher"></details>
+      <details class="df-lebar df-voucher"><summary>Punya kode voucher?</summary><input name="voucher" maxlength="30" autocapitalize="characters" placeholder="mis. RAKAN200" aria-label="Kode voucher"><small class="df-v-info" id="df-v-info" aria-live="polite"></small></details>
     </div>
     <p class="df-galat" id="df-galat" role="alert" hidden></p>
     <button class="btn" type="submit">Daftar sekarang →</button>
@@ -651,6 +651,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
     <p class="mono">KAMU SUDAH MASUK DAFTAR</p>
     <h3>Nomor daftarmu <b id="df-kode"></b></h3>
     <p>Kami chat kamu lewat WhatsApp paling lambat 1×24 jam: jadwal kelas, cara bayar DP <b id="df-dp"></b>, dan voucher. Kursi terkunci setelah DP masuk, sisa <b id="df-sisa"></b> dibayar di lokasi kelas.</p>
+    <p class="df-v-hasil" id="df-v-hasil" hidden></p>
     <details class="df-langsung"><summary>Mau langsung amankan kursi? Lihat cara DP</summary>
     <div class="df-bayar">
       <div class="df-nominal"><span>DP</span><b id="df-total"></b></div>
@@ -677,7 +678,8 @@ const KELAS = {
     { nama: "Batch 1", hari: "Sabtu", tanggal: "19 Desember 2026", tgl: "19", bulan: "Des 2026", batas: "", status: "penuh" },
     { nama: "Batch 2", hari: "Minggu", tanggal: "20 Desember 2026", tgl: "20", bulan: "Des 2026", batas: "15 Desember 2026", status: "buka", tambahan: 1 }  // tambahan = pendaftar lewat WA (di luar form),
   ],
-  harga: 799000, dp: 100000, earlyBird: { harga: 599000, sampai: "2026-12-06", label: "6 Desember 2026" },  // lewat tanggal ini otomatis harga normal
+  harga: 799000, dp: 100000, voucher: { RAKAN200: 200000 },  // kode → potongan, berlaku di harga early bird & normal
+   earlyBird: { harga: 599000, sampai: "2026-12-06", label: "6 Desember 2026" },  // lewat tanggal ini otomatis harga normal
   rombongan3: null,     // null = disembunyikan
   kursiMin: 10, kursiMaks: 30,
   waDaftar: "08563230232",
@@ -810,9 +812,13 @@ const KELAS = {
     bukaBtn.addEventListener("click", () => { bukaForm(true); form.scrollIntoView({ behavior: "smooth", block: "center" }); });
     document.querySelectorAll('a[href="#daftar"]').forEach((a) => a.addEventListener("click", () => bukaForm(false)));
     if (location.hash === "#daftar") bukaForm(false);
+    const potongan = (k) => (K.voucher || {})[k.trim().toUpperCase()] || 0;
+    const vInfo = document.getElementById("df-v-info");
+    form.voucher.addEventListener("input", () => { const k = form.voucher.value.trim(), p = potongan(k); vInfo.className = "df-v-info" + (p ? " ok" : ""); vInfo.textContent = !k ? "" : p ? `✓ Potongan ${rp(p)}: harga jadi ${rp(K.harga - p)}` : "Kode belum dikenal, nanti kami cek lewat WA."; });
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); galat.hidden = true;
       const d = Object.fromEntries(new FormData(form));
+      const pot = potongan(d.voucher || ""), harga = K.harga - pot;
       d.wa = (d.wa || "").trim(); d.email = (d.email || "").trim(); d.voucher = (d.voucher || "").trim().toUpperCase();
       const salah = !d.nama || d.nama.trim().length < 2 ? "Isi namamu." : !/^[0-9+ ]{9,16}$/.test(d.wa) ? "Nomor WhatsApp belum benar (contoh 08123456789)." : d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) ? "Email belum benar (atau kosongkan saja)." : "";
       if (salah) { galat.textContent = salah; galat.hidden = false; return; }
@@ -825,7 +831,8 @@ const KELAS = {
       const url = `https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`;
       document.getElementById("df-kode").textContent = kode;
       document.getElementById("df-dp").textContent = rp(K.dp);
-      document.getElementById("df-total").textContent = rp(K.dp); document.getElementById("df-sisa").textContent = rp(K.harga - K.dp);
+      document.getElementById("df-total").textContent = rp(K.dp); document.getElementById("df-sisa").textContent = rp(harga - K.dp);
+      const vh = document.getElementById("df-v-hasil"); vh.hidden = !pot; if (pot) vh.innerHTML = `Voucher <b>${d.voucher.trim().toUpperCase()}</b>: <s>${rp(K.harga)}</s> → <b>${rp(harga)}</b>`;
       document.getElementById("df-rek").innerHTML = K.bayar.map((b, i) => `<dl class="df-rek"><div><dt>Bank</dt><dd>${b.bank}</dd></div><div><dt>No. rekening</dt><dd><b>${b.norek}</b><button type="button" class="df-salin" data-norek="${b.norek}">Salin</button></dd></div><div><dt>Atas nama</dt><dd>${b.nama}</dd></div></dl>`).join('<p class="df-atau">atau</p>');
       document.getElementById("df-wa").href = url;
       form.hidden = true; sukses.hidden = false; sukses.scrollIntoView({ behavior: "smooth", block: "center" });
