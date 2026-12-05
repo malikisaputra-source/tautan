@@ -357,9 +357,10 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .daftar .btn{white-space:normal;text-align:center;line-height:1.3;padding:12px 18px}
 .daftar .btn[disabled]{opacity:.6;cursor:wait}
 .df-galat{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#FFECEC;color:#B42318;font-size:14px}
+.df-voucher summary,.df-langsung summary{cursor:pointer;color:var(--biru);font-weight:600;font-size:14.5px;margin-top:2px}.df-voucher input{margin-top:10px;width:100%;text-transform:uppercase}.df-langsung{margin-top:16px}.df-langsung summary{text-align:center}
 .df-catatan{margin:12px 0 0;font-size:12.5px;color:var(--abu);text-align:center}
 .df-sukses{text-align:center}.df-sukses .mono{color:var(--hijau);font-size:12px;margin:0 0 6px}
-.df-sukses h3{margin:0 0 8px;font-size:24px}.df-sukses h3 b{color:var(--biru)}
+.df-sukses h3{margin:0 0 8px;font-size:24px}.df-sukses h3 b{color:var(--biru);white-space:nowrap}
 .df-sukses p{color:var(--abu);margin:0}
 @media (max-width:760px){.faq-isi{grid-template-columns:1fr}}
 @media (max-width:560px){.df-grid{grid-template-columns:1fr}.daftar{padding:20px}.df-bayar{padding:14px}.df-bayar dl div{display:grid;gap:2px}.df-bayar dd{text-align:left;justify-content:space-between}.df-nominal b{font-size:22px}.df-sukses h3{font-size:20px}}
@@ -597,7 +598,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
       <div><dt>Kota</dt><dd data-k="kota"></dd></div>
       <div><dt>Kursi</dt><dd data-k="kursiPendek"></dd></div>
     </dl>
-    <a class="btn" data-wa href="#">DP Rp100rb, amankan kursi →</a>
+    <a class="btn" data-wa href="#">Daftar sekarang →</a>
     <small>Wajib langganan Claude Pro (biaya di luar harga kelas).</small>
   </aside>
 </div></section>
@@ -637,33 +638,26 @@ a{color:inherit}img,video{display:block;max-width:100%}
   <button type="button" class="btn buka-daftar" id="buka-daftar" aria-expanded="false" aria-controls="form-daftar">Daftar sekarang →</button>
   <form class="daftar tertutup" id="form-daftar" novalidate>
     <div class="df-grid">
-      <label>Nama lengkap<input name="nama" required minlength="2" maxlength="80" autocomplete="name"></label>
+      <label>Nama<input name="nama" required minlength="2" maxlength="80" autocomplete="name"></label>
       <label>Nomor WhatsApp<input name="wa" required inputmode="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+ ]{9,16}" autocomplete="tel"></label>
-      <label class="df-lebar">Email <small>(untuk sertifikat &amp; rekap materi)</small><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-      <fieldset class="df-lebar"><legend>Kamu sebagai</legend><div class="df-pil">
-        <label><input type="radio" name="peran" value="Kreator" required><span>Kreator</span></label>
-        <label><input type="radio" name="peran" value="Agency"><span>Agency</span></label>
-        <label><input type="radio" name="peran" value="Business owner"><span>Business owner</span></label></div></fieldset>
-      <fieldset><legend>Laptop</legend><div class="df-pil">
-        <label><input type="radio" name="laptop" value="Mac" required><span>Mac</span></label>
-        <label><input type="radio" name="laptop" value="Windows"><span>Windows</span></label></div></fieldset>
-      <fieldset><legend>Claude Pro (wajib)</legend><div class="df-pil">
-        <label><input type="radio" name="langganan" value="Claude Pro: sudah" required><span>Sudah punya</span></label>
-        <label><input type="radio" name="langganan" value="Claude Pro: akan berlangganan"><span>Akan berlangganan sebelum hari H</span></label></div></fieldset>
+      <label class="df-lebar">Email <small>(opsional)</small><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      <details class="df-lebar df-voucher"><summary>Punya kode voucher?</summary><input name="voucher" maxlength="30" autocapitalize="characters" placeholder="mis. RAKAN200" aria-label="Kode voucher"></details>
     </div>
     <p class="df-galat" id="df-galat" role="alert" hidden></p>
-    <button class="btn" type="submit">Daftar &amp; lanjut bayar DP →</button>
-    <p class="df-catatan">Setelah daftar, kamu mendapat info rekening untuk transfer DP Rp100rb, lalu kirim buktinya lewat WhatsApp. Setelah DP, kamu langsung masuk grup peserta. Pelunasan dibayar di lokasi kelas. Datamu hanya dipakai untuk kelas ini.</p>
+    <button class="btn" type="submit">Daftar sekarang →</button>
+    <p class="df-catatan">Cukup nama &amp; WhatsApp. Jadwal, cara bayar DP, dan voucher kami kirim lewat WA. Datamu hanya dipakai untuk kelas ini.</p>
   </form>
   <div class="daftar df-sukses" id="df-sukses" hidden>
-    <p class="mono">PENDAFTARAN TERCATAT</p>
+    <p class="mono">KAMU SUDAH MASUK DAFTAR</p>
     <h3>Nomor daftarmu <b id="df-kode"></b></h3>
-    <p>Transfer DP ke rekening di bawah untuk mengunci kursimu, lalu kirim buktinya lewat WhatsApp. Setelah DP dikonfirmasi, kamu langsung masuk grup peserta. Sisa <b id="df-sisa"></b> dibayar di lokasi kelas.</p>
+    <p>Kami chat kamu lewat WhatsApp paling lambat 1×24 jam: jadwal kelas, cara bayar DP <b id="df-dp"></b>, dan voucher. Kursi terkunci setelah DP masuk, sisa <b id="df-sisa"></b> dibayar di lokasi kelas.</p>
+    <details class="df-langsung"><summary>Mau langsung amankan kursi? Lihat cara DP</summary>
     <div class="df-bayar">
       <div class="df-nominal"><span>DP</span><b id="df-total"></b></div>
       <div id="df-rek"></div>
     </div>
     <a class="btn" id="df-wa" target="_blank" rel="noopener" href="#">Kirim bukti DP via WhatsApp →</a>
+    </details>
   </div>
 </div></section>
 </main>
@@ -819,14 +813,18 @@ const KELAS = {
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); galat.hidden = true;
       const d = Object.fromEntries(new FormData(form));
-      const salah = !d.nama || d.nama.trim().length < 2 ? "Isi nama lengkapmu." : !/^[0-9+ ]{9,16}$/.test(d.wa || "") ? "Nomor WhatsApp belum benar (contoh 08123456789)." : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || "") ? "Email belum benar." : !d.peran ? "Pilih kamu sebagai apa." : !d.laptop ? "Pilih laptopmu." : !d.langganan ? "Pilih langganan AI-mu." : "";
+      d.wa = (d.wa || "").trim(); d.email = (d.email || "").trim(); d.voucher = (d.voucher || "").trim().toUpperCase();
+      const salah = !d.nama || d.nama.trim().length < 2 ? "Isi namamu." : !/^[0-9+ ]{9,16}$/.test(d.wa) ? "Nomor WhatsApp belum benar (contoh 08123456789)." : d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) ? "Email belum benar (atau kosongkan saja)." : "";
       if (salah) { galat.textContent = salah; galat.hidden = false; return; }
-      const tb = form.querySelector("button"); tb.disabled = true; tb.textContent = "Menyimpan…";
+      const tb = form.querySelector("button[type=submit]"); tb.disabled = true; tb.textContent = "Menyimpan…";
       let kode = "";
-      try { const r = await rpc("daftar_academy", { p_batch: B.nama, p_nama: d.nama, p_wa: d.wa, p_email: d.email, p_peran: d.peran, p_laptop: d.laptop, p_langganan: d.langganan }); if (r.ok) kode = await r.json(); } catch (_) {}
-      const pesan = `Halo Maliki, aku sudah daftar ${K.akademi} ${B.nama} (${B.tanggal}).\n` + (kode ? `No. daftar: ${kode}\n` : "") + `Nama: ${d.nama}\nWA: ${d.wa}\nEmail: ${d.email}\nSebagai: ${d.peran} · Laptop: ${d.laptop} · ${d.langganan}\n\nBerikut bukti transfer DP ${rp(K.dp)} (sisa ${rp(K.harga - K.dp)} dibayar di kelas):`;
+      try { const r = await rpc("daftar_academy_lead", { p_batch: B.nama, p_nama: d.nama, p_wa: d.wa, p_email: d.email || null, p_voucher: d.voucher || null }); if (r.ok) kode = await r.json(); } catch (_) {}
+      // gagal simpan: jangan pura-pura tercatat, arahkan ke WA supaya lead tidak hilang
+      if (!kode) { tb.disabled = false; tb.textContent = "Daftar sekarang →"; galat.innerHTML = `Gagal menyimpan. Coba lagi, atau <a href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo Maliki, aku mau daftar ${K.akademi} ${B.nama}.\nNama: ${d.nama}\nWA: ${d.wa}` + (d.voucher ? `\nVoucher: ${d.voucher}` : ""))}" target="_blank" rel="noopener">daftar lewat WhatsApp</a>.`; galat.hidden = false; return; }
+      const pesan = `Halo Maliki, aku sudah daftar ${K.akademi} ${B.nama} (${B.tanggal}).\nNo. daftar: ${kode}\nNama: ${d.nama}` + (d.voucher ? `\nVoucher: ${d.voucher}` : "") + `\n\nBerikut bukti transfer DP ${rp(K.dp)}:`;
       const url = `https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`;
-      document.getElementById("df-kode").textContent = kode || "(dikirim lewat WA)";
+      document.getElementById("df-kode").textContent = kode;
+      document.getElementById("df-dp").textContent = rp(K.dp);
       document.getElementById("df-total").textContent = rp(K.dp); document.getElementById("df-sisa").textContent = rp(K.harga - K.dp);
       document.getElementById("df-rek").innerHTML = K.bayar.map((b, i) => `<dl class="df-rek"><div><dt>Bank</dt><dd>${b.bank}</dd></div><div><dt>No. rekening</dt><dd><b>${b.norek}</b><button type="button" class="df-salin" data-norek="${b.norek}">Salin</button></dd></div><div><dt>Atas nama</dt><dd>${b.nama}</dd></div></dl>`).join('<p class="df-atau">atau</p>');
       document.getElementById("df-wa").href = url;
