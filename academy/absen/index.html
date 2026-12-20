@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absen & feedback · Rakn Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#070B4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F6FC;--teks:#0B1033;--abu:#5B6285;--garis:#E3E7F3;--biru:#2B3BF0;--muda:#EEF0FF;--tua:#070B4F;--hijau:#16A36B;--merah:#C8283C;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--teks);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.kepala{background:linear-gradient(180deg,#070B4F 0%,#1A22B8 70%,#3346F5 100%);color:#fff;padding:28px 20px 64px;border-radius:0 0 32px 32px}
+.kepala>*{max-width:520px;margin-left:auto;margin-right:auto}
+.merek{display:flex;align-items:center;gap:10px;font-weight:700}
+.merek img{width:34px;height:34px;border-radius:9px}
+.kepala h1{margin-top:22px;margin-bottom:6px;font-size:30px;line-height:1.1;font-weight:800}
+.kepala p{margin-top:0;margin-bottom:0;color:#C9D0FF;font-size:15px}
+main{max-width:520px;margin:-40px auto 32px;padding:0 16px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:20px;padding:22px 18px;box-shadow:0 20px 40px -28px rgba(7,11,79,.45);margin-bottom:14px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:19px}
+h2 b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--biru);color:#fff;display:grid;place-items:center;font-size:15px}
+label,.lbl{display:block;font-weight:700;font-size:14.5px;margin:0 0 6px}
+label small,.lbl small{font-weight:500;color:var(--abu)}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;min-height:50px;padding:12px 14px;border:1.5px solid var(--garis);border-radius:12px;background:#fff;color:var(--teks);margin:0 0 16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--biru);box-shadow:0 0 0 3px rgba(43,59,240,.18)}
+.pilih{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;border:0;padding:0}
+.pilih label{margin:0;flex:1 1 0;min-width:0}
+.pilih input{position:absolute;opacity:0;pointer-events:none}
+.pilih span{display:grid;place-items:center;min-height:48px;padding:6px 10px;border:1.5px solid var(--garis);border-radius:12px;font-weight:700;text-align:center;cursor:pointer;line-height:1.2}
+.pilih input:checked+span{background:var(--biru);border-color:var(--biru);color:#fff}
+.pilih input:focus-visible+span{box-shadow:0 0 0 3px rgba(43,59,240,.35)}
+.bintang span{font-size:20px}
+.ujung{display:flex;justify-content:space-between;font-size:12.5px;color:var(--abu);margin:-10px 0 16px}
+.cek{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px;margin:-6px 0 4px}
+.cek input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--biru);flex:none}
+.bayar-detail{margin-top:4px}
+.rek{display:grid;gap:8px;margin:0 0 16px}
+.rek div{display:flex;align-items:center;gap:10px;background:var(--muda);border-radius:12px;padding:10px 12px}
+.rek p{margin:0;flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.rek p b{display:block;font-family:var(--mono);font-size:16px;letter-spacing:.02em}
+.rek button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--biru);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.catatan{font-size:13.5px;color:var(--abu);margin:-6px 0 16px}
+.kirim{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--biru);color:#fff;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(43,59,240,.7)}
+.kirim:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid #9AA6FF;outline-offset:2px}
+.galat{color:var(--merah);font-size:14.5px;margin:12px 0 0;min-height:1em;text-align:center}
+.selesai{text-align:center;padding:26px 18px}
+.centang{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:#E3F6EE;display:grid;place-items:center}
+.selesai h2{display:block;margin:0 0 6px;font-size:24px;line-height:1.2}
+.selesai p{margin:0 0 4px;color:var(--abu)}
+.jam{font-size:40px;font-weight:800;color:var(--hijau);margin:8px 0 12px}
+.langkah{background:var(--muda);border-radius:14px;padding:14px;color:var(--teks)!important;font-weight:700;margin:6px 0 10px!important}
+.kaki{text-align:center;color:var(--abu);font-size:13px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header class="kepala">
+  <div class="merek"><img src="../logo.svg" alt="">Rakn Academy</div>
+  <h1>Absen &amp; feedback</h1>
+  <p>Batch 2 · Minggu, 20 Desember 2026 · Javano Signature Bogor. Isi sebelum pulang, ±2 menit.</p>
+</header>
+<main>
+  <form id="form" novalidate>
+    <section class="kartu">
+      <h2><b>1</b>Absen</h2>
+      <label for="nama">Nama lengkap <small>(untuk sertifikat)</small></label>
+      <input type="text" id="nama" autocomplete="name" required minlength="2" maxlength="80">
+      <label for="wa">No. WhatsApp <small>(yang dipakai saat daftar)</small></label>
+      <input type="tel" id="wa" inputmode="tel" autocomplete="tel" required placeholder="08xxxxxxxxxx" maxlength="18">
+      <label for="usaha">Nama usaha / instansi <small>(boleh kosong)</small></label>
+      <input type="text" id="usaha" autocomplete="organization" maxlength="100">
+    </section>
+
+    <section class="kartu">
+      <h2><b>2</b>Feedback</h2>
+      <span class="lbl" id="l-rating">Nilai kelas hari ini</span>
+      <div class="pilih bintang" role="radiogroup" aria-labelledby="l-rating">
+        <label><input type="radio" name="rating" id="r1" value="1"><span>1</span></label>
+        <label><input type="radio" name="rating" id="r2" value="2"><span>2</span></label>
+        <label><input type="radio" name="rating" id="r3" value="3"><span>3</span></label>
+        <label><input type="radio" name="rating" id="r4" value="4"><span>4</span></label>
+        <label><input type="radio" name="rating" id="r5" value="5"><span>5</span></label>
+      </div>
+      <div class="ujung"><span>Kurang</span><span>Sangat bagus</span></div>
+      <label for="berguna">Bagian paling berguna buatmu</label>
+      <textarea id="berguna" maxlength="600" placeholder="Misal: bikin tim agent, render video, dashboard"></textarea>
+      <label for="perbaikan">Yang perlu kami perbaiki</label>
+      <textarea id="perbaikan" maxlength="600" placeholder="Materi, tempo, tempat, apa saja"></textarea>
+      <label for="testimoni">Testimoni singkat <small>(boleh kosong)</small></label>
+      <textarea id="testimoni" maxlength="600" placeholder="Satu-dua kalimat tentang kelas ini"></textarea>
+      <label class="cek"><input type="checkbox" id="izin">Boleh dikutip di promosi Rakn Academy dengan nama &amp; usahaku</label>
+      <span class="lbl" id="l-lanjut" style="margin-top:16px">Mau ikut kelas lanjutan?</span>
+      <div class="pilih" role="radiogroup" aria-labelledby="l-lanjut">
+        <label><input type="radio" name="lanjutan" id="ln-ya" value="Ya"><span>Ya</span></label>
+        <label><input type="radio" name="lanjutan" id="ln-mungkin" value="Mungkin"><span>Mungkin</span></label>
+        <label><input type="radio" name="lanjutan" id="ln-belum" value="Belum"><span>Belum</span></label>
+      </div>
+    </section>
+
+    <section class="kartu">
+      <h2><b>3</b>Pelunasan</h2>
+      <p class="catatan" style="margin-top:-8px">Sisa pembayaran = harga kelas dikurangi DP Rp100rb (dan potongan voucher kalau ada). Ragu nominalnya? Tanya panitia.</p>
+      <span class="lbl" id="l-bayar">Pembayaranmu</span>
+      <div class="pilih" role="radiogroup" aria-labelledby="l-bayar">
+        <label><input type="radio" name="bayar" id="b-transfer" value="Transfer"><span>Transfer sekarang</span></label>
+        <label><input type="radio" name="bayar" id="b-tunai" value="Tunai"><span>Tunai ke panitia</span></label>
+        <label><input type="radio" name="bayar" id="b-lunas" value="Sudah lunas"><span>Sudah lunas</span></label>
+      </div>
+      <div class="bayar-detail" id="d-transfer" hidden>
+        <div class="rek" id="rek"></div>
+        <label for="pengirim">Nama pemilik rekening pengirim</label>
+        <input type="text" id="pengirim" maxlength="80" autocomplete="off">
+      </div>
+      <div class="bayar-detail" id="d-nominal" hidden>
+        <label for="nominal">Nominal yang dibayar</label>
+        <input type="text" id="nominal" inputmode="numeric" placeholder="Rp" maxlength="12" autocomplete="off">
+      </div>
+    </section>
+
+    <button class="kirim" id="kirim" type="submit">Kirim absen &amp; feedback</button>
+    <p class="galat" id="galat" role="alert"></p>
+  </form>
+
+  <section class="kartu selesai" id="selesai" hidden>
+    <div class="centang"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16A36B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="terimakasih">Terima kasih!</h2>
+    <p>Absen kamu tercatat pukul</p>
+    <div class="jam" id="jam"></div>
+    <p class="langkah" id="langkah"></p>
+    <p>Terima kasih atas feedback-nya. Sampai jumpa di kelas berikutnya!</p>
+  </section>
+  <p class="kaki">Data ini hanya dilihat panitia Rakn Academy.</p>
+</main>
+<script>
+{
+  // Ganti BATCH untuk kelas berikutnya (harus sama dengan nama batch di halaman /academy).
+  const BATCH = "Batch 2";
+  const REKENING = [  // sama dengan KELAS.bayar di /academy
+    { bank: "Bank Jago Syariah", norek: "508696565856", nama: "Maliki Febriantono Saputra" },
+    { bank: "BNI", norek: "1991169891", nama: "Maliki Febriantono Saputra" },
+    { bank: "BRI", norek: "044301027089508", nama: "Maliki Febriantono Saputra" },
+  ];
+  const SB = "https://qsoejsauqlfkchxtnumm.supabase.co", KEY = "sb_publishable_vYBTYgHNwLIC1Q-4hHzeMA_OGQdPnWW";
+  const $ = (i) => document.getElementById(i);
+  const pilihan = (n) => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  const angka = (s) => parseInt(String(s).replace(/\D/g, ""), 10) || 0;
+  const jamWIB = (t) => new Date(t).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) + " WIB";
+  const LANGKAH = {
+    "Transfer": "Tunjukkan bukti transfer ke panitia sebelum pulang.",
+    "Tunai": "Serahkan pembayaran tunai ke panitia sebelum pulang.",
+    "Sudah lunas": "Panitia akan mencocokkan pembayaranmu. Tidak perlu bayar lagi.",
+  };
+
+  $("rek").innerHTML = REKENING.map((r, i) => `<div><p>${r.bank}<b>${r.norek}</b>a.n. ${r.nama}</p><button type="button" data-i="${i}">Salin</button></div>`).join("");
+  $("rek").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    try { await navigator.clipboard.writeText(REKENING[b.dataset.i].norek); b.textContent = "Tersalin"; setTimeout(() => (b.textContent = "Salin"), 1500); } catch (_) {}
+  });
+  const aturBayar = () => { const v = pilihan("bayar"); $("d-transfer").hidden = v !== "Transfer"; $("d-nominal").hidden = !(v === "Transfer" || v === "Tunai"); };
+  document.querySelectorAll('input[name="bayar"]').forEach((r) => r.addEventListener("change", aturBayar));
+  $("nominal").addEventListener("input", (e) => { const n = angka(e.target.value); e.target.value = n ? "Rp" + n.toLocaleString("id-ID") : ""; });
+
+  const tampilSelesai = (nama, waktu, bayar) => {
+    $("form").hidden = true; $("selesai").hidden = false;
+    $("terimakasih").textContent = "Terima kasih, " + nama.split(" ")[0] + "!";
+    $("jam").textContent = jamWIB(waktu);
+    $("langkah").textContent = LANGKAH[bayar] || "";
+    window.scrollTo(0, 0);
+  };
+  try { const s = JSON.parse(localStorage.getItem("penutup-" + BATCH)); if (s) tampilSelesai(s.nama, s.waktu, s.bayar); } catch (_) {}
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = {
+      nama: $("nama").value.trim(), wa: $("wa").value.replace(/[^0-9+]/g, ""), usaha: $("usaha").value.trim(),
+      rating: angka(pilihan("rating")), berguna: $("berguna").value.trim(), perbaikan: $("perbaikan").value.trim(),
+      testimoni: $("testimoni").value.trim(), izin: $("izin").checked, lanjutan: pilihan("lanjutan") || null,
+      bayar: pilihan("bayar"), nominal: angka($("nominal").value), pengirim: $("pengirim").value.trim(),
+    };
+    const salah = (pesan, fokus) => { $("galat").textContent = pesan; if (fokus) fokus.focus(); };
+    $("galat").textContent = "";
+    if (d.nama.length < 2) return salah("Isi nama lengkap dulu.", $("nama"));
+    if (!/^[0-9+]{9,16}$/.test(d.wa)) return salah("Nomor WhatsApp belum benar (9–16 angka).", $("wa"));
+    if (!d.rating) return salah("Pilih nilai kelas (1–5).", $("r5"));
+    if (!d.bayar) return salah("Pilih cara pelunasan.", $("b-transfer"));
+    if (d.bayar !== "Sudah lunas" && !d.nominal) return salah("Isi nominal yang dibayar.", $("nominal"));
+    if (d.bayar === "Transfer" && d.pengirim.length < 2) return salah("Isi nama pemilik rekening pengirim.", $("pengirim"));
+    if (d.bayar === "Sudah lunas") { d.nominal = null; d.pengirim = ""; }
+    if (d.bayar === "Tunai") d.pengirim = "";
+    $("kirim").disabled = true; $("kirim").textContent = "Mengirim…";
+    try {
+      const r = await fetch(SB + "/rest/v1/rpc/isi_penutup_academy", {
+        method: "POST",
+        headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_batch: BATCH, p_nama: d.nama, p_wa: d.wa, p_usaha: d.usaha, p_rating: d.rating,
+          p_berguna: d.berguna, p_perbaikan: d.perbaikan, p_testimoni: d.testimoni, p_izin: d.izin, p_lanjutan: d.lanjutan,
+          p_bayar: d.bayar, p_nominal: d.nominal, p_pengirim: d.pengirim })
+      });
+      if (!r.ok) throw new Error(r.status);
+      const waktu = await r.json();
+      try { localStorage.setItem("penutup-" + BATCH, JSON.stringify({ nama: d.nama, waktu, bayar: d.bayar })); } catch (_) {}
+      tampilSelesai(d.nama, waktu, d.bayar);
+    } catch (_) {
+      salah("Belum terkirim. Cek internet lalu coba lagi, atau lapor ke panitia.");
+      $("kirim").disabled = false; $("kirim").textContent = "Kirim absen & feedback";
+    }
+  });
+}
+</script>
+</body>
+</html>
