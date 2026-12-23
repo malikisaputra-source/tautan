@@ -16,7 +16,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const gerakOk = !matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap;
 let lenis = null;
-function geserKe(sel) { const el = $(sel); if (!el) return; if (el.matches("details")) el.open = true; if (lenis) lenis.scrollTo(el, { offset: -70 }); else el.scrollIntoView({ behavior: gerakOk ? "smooth" : "auto" }); }
+function geserKe(sel) { const el = $(sel); if (!el) return; if (el.matches("details")) el.open = true; if (lenis) { lenis.animatedScroll = lenis.targetScroll = scrollY; /* posisi Lenis bisa basi setelah browser melompat ke #tautan */ lenis.scrollTo(el, { offset: -70 }); } else el.scrollIntoView({ behavior: gerakOk ? "smooth" : "auto" }); }
 
 /* ---------- kartu seri ---------- */
 const jumlahPer = DATA.reduce((a, p) => ((a[p.seri] = (a[p.seri] || 0) + 1), a), {});
@@ -85,7 +85,6 @@ function hasilTanya() {
   return hasil;
 }
 const keUnduh = (h) => { history.replaceState(null, "", h); geserKe(h); }; // tanpa lompatan bawaan browser, supaya tidak bentrok dengan Lenis
-$("#tanya-hasil").addEventListener("click", (e) => { const l = e.target.closest('a[href^="#unduh-"]'); if (l) { e.preventDefault(); keUnduh(l.getAttribute("href")); } });
 $("#tanya-kata").addEventListener("input", hasilTanya);
 $("#tanya").addEventListener("submit", (e) => { // kata kunci persis atau satu hasil → langsung buka; selain itu → perpustakaan
   e.preventDefault();
@@ -269,10 +268,11 @@ if (gerakOk && window.Lenis) {
   lenis.on("scroll", () => window.ScrollTrigger && ScrollTrigger.update());
   gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
   new MutationObserver(() => ($("#detail").hidden ? lenis.start() : lenis.stop())).observe($("#detail"), { attributes: true, attributeFilter: ["hidden"] });
-  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => { // satu jalur untuk semua #tautan, termasuk tab bawah (dibuat live.js) & hasil cari
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
     const h = a.getAttribute("href"); if (h.length < 2 || h.startsWith("#p/")) { if (h === "#") { e.preventDefault(); lenis.scrollTo(0); } return; }
     if ($(h)) { e.preventDefault(); geserKe(h); history.replaceState(null, "", h); }
-  }));
+  });
 }
 if (gerakOk && matchMedia("(pointer: fine)").matches) {
   // tombol magnet
