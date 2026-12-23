@@ -1,6 +1,10 @@
 // Maliki Motion Studio: data prompt (data/prompt.js) → kartu seri, perpustakaan, panel detail; animasi GSAP.
-const DATA = window.PROMPT || [];
+const SEMUA = [...(window.KATA || []), ...(window.PROMPT || [])]; // KATA = kata kunci komentar (buat_kata.py)
+const DATA = SEMUA.filter((p) => !p.sembunyi);
+const cariId = (id) => SEMUA.find((p) => p.id === id) || SEMUA.find((p) => p.kata?.includes(id.toUpperCase()));
+const idHash = () => decodeURIComponent((location.hash.match(/^#p\/(.+)$/) || [])[1] || "");
 const SERI = {
+  komen:   { nama: "Komen Kata Kunci",     kode: "komen",         warna: "#22d3ee", isi: "Semua yang aku suruh komen di postingan. Cari katanya, langsung ketemu bahasannya." },
   umkm:    { nama: "Kelas AI UMKM",        kode: "kelas/umkm",    warna: "#f59e0b", isi: "Admin WA, stok, kasbon, nota, laporan. Buat warung & usaha kecil." },
   agentic: { nama: "Kelas Agentic AI",     kode: "kelas/agentic", warna: "#a855f7", isi: "Dari chatbot ke agent yang kerja sendiri: file, tim agent, jadwal." },
   "24jam": { nama: "Usaha Jalan 24 Jam",   kode: "kelas/24jam",   warna: "#10b981", isi: "Laptop ditutup, usaha tetap jalan: tugas terjadwal & bot chat." },
@@ -12,7 +16,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const gerakOk = !matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap;
 let lenis = null;
-function geserKe(sel) { const el = $(sel); if (!el) return; if (lenis) lenis.scrollTo(el, { offset: -70 }); else el.scrollIntoView({ behavior: gerakOk ? "smooth" : "auto" }); }
+function geserKe(sel) { const el = $(sel); if (!el) return; if (el.matches("details")) el.open = true; if (lenis) lenis.scrollTo(el, { offset: -70 }); else el.scrollIntoView({ behavior: gerakOk ? "smooth" : "auto" }); }
 
 /* ---------- kartu seri ---------- */
 const jumlahPer = DATA.reduce((a, p) => ((a[p.seri] = (a[p.seri] || 0) + 1), a), {});
@@ -45,13 +49,19 @@ function pilihSeri(k) {
   $("#perintah-seri").textContent = k === "semua" ? "--semua" : `--seri ${SERI[k].kode.replace("kelas/", "")}`;
   tampilkan();
 }
+function cariPrompt(q) { // semua kata harus ada; urut: kata kunci persis, awal kata kunci, judul, lalu isi
+  const kata = q.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!kata.length) return DATA;
+  const utuh = kata.join(" ").toUpperCase();
+  const nilai = (p) => p.kata?.includes(utuh) ? 0 : p.kata?.some((k) => k.startsWith(utuh)) ? 1 : kata.every((k) => p.judul.toLowerCase().includes(k)) ? 2 : 3;
+  return DATA.filter((p) => { const t = [...(p.kata || []), p.judul, p.label, p.prompt, p.namaSeri].join(" ").toLowerCase(); return kata.every((k) => t.includes(k)); })
+    .sort((a, b) => nilai(a) - nilai(b));
+}
 function tampilkan() {
-  const hasil = DATA.filter((p) => (seriAktif === "semua" || p.seri === seriAktif) &&
-    (!kataCari || (p.judul + " " + p.label + " " + p.prompt + " " + p.namaSeri).toLowerCase().includes(kataCari)));
+  const hasil = cariPrompt(kataCari).filter((p) => seriAktif === "semua" || p.seri === seriAktif);
   const batas = !semuaTampil && innerWidth < 861 && hasil.length > 8 ? 8 : hasil.length;
   $("#daftar-prompt").innerHTML = hasil.slice(0, batas).map((p) => `
     <li><button type="button" data-id="${p.id}" style="--w:${SERI[p.seri].warna}">
-      <span class="tag">${esc(p.id)}</span>
+      <span class="tag">${esc(p.kata ? p.kata.join(" · ") : p.id)}</span>
       <span class="judul">${esc(p.judul)}<small>${esc(p.label)}</small></span>
       <span class="buka" aria-hidden="true">buka →</span>
       <span class="pratinjau" aria-hidden="true">${p.prompt.split("\n").filter((b) => b.trim()).slice(0, 2).map((b, i) => `<span><i>${i + 1}</i>${esc(b.slice(0, 90))}</span>`).join("")}</span>
@@ -62,6 +72,29 @@ function tampilkan() {
 }
 $("#daftar-prompt").addEventListener("click", (e) => { if (e.target.closest("[data-lagi]")) { semuaTampil = true; const n = $("#daftar-prompt").children.length - 1; tampilkan(); $("#daftar-prompt").children[n]?.querySelector("button")?.focus(); return; } const b = e.target.closest("[data-id]"); if (b) location.hash = "p/" + b.dataset.id; });
 tampilkan();
+
+/* ---------- baris perintah di hero ---------- */
+$("#tanya-coba").insertAdjacentHTML("beforeend", ["caption", "struk", "menu", "balas", "skill"].filter((k) => cariId(k)).map((k) => `<a href="#p/${k}">${k}</a>`).join(""));
+const KE_UNDUH = { STUDIO: ["studio", "Studio Maliki"], WEB: ["web", "Maliki Web"], WEBBUILDER: ["web", "Maliki Web"], AGENTHP: ["agen", "Maliki Agent"] }; // sama dengan BAGIAN di buat_kata.py
+function hasilTanya() {
+  const q = $("#tanya-kata").value.trim(), ul = $("#tanya-hasil"), hasil = q ? cariPrompt(q) : [], app = KE_UNDUH[q.toUpperCase()];
+  ul.hidden = !q; $("#tanya-coba").hidden = !!q;
+  ul.innerHTML = (app ? `<li><a href="#unduh-${app[0]}" style="--w:var(--aksen)"><code>unduh</code><span>${app[1]}</span></a></li>` : "") + hasil.slice(0, 4).map((p) => `<li><a href="#p/${esc(p.id)}" style="--w:${SERI[p.seri].warna}"><code>${esc(p.kata ? p.kata.join(" · ") : "./" + SERI[p.seri].kode)}</code><span>${esc(p.judul)}</span></a></li>`).join("") +
+    (hasil.length > 4 ? `<li><button type="submit">Lihat semua ${hasil.length} hasil ↓</button></li>` : "") +
+    (q && !hasil.length && !app ? `<li class="kosong">"${esc(q)}" belum ada. Coba satu kata yang lebih umum.</li>` : "");
+  return hasil;
+}
+const keUnduh = (h) => { history.replaceState(null, "", h); geserKe(h); }; // tanpa lompatan bawaan browser, supaya tidak bentrok dengan Lenis
+$("#tanya-hasil").addEventListener("click", (e) => { const l = e.target.closest('a[href^="#unduh-"]'); if (l) { e.preventDefault(); keUnduh(l.getAttribute("href")); } });
+$("#tanya-kata").addEventListener("input", hasilTanya);
+$("#tanya").addEventListener("submit", (e) => { // kata kunci persis atau satu hasil → langsung buka; selain itu → perpustakaan
+  e.preventDefault();
+  const q = $("#tanya-kata").value.trim(), hasil = hasilTanya(), app = KE_UNDUH[q.toUpperCase()]; if (!q) return;
+  if (app) { keUnduh("#unduh-" + app[0]); return; }
+  if (!hasil.length) return;
+  if (hasil.length === 1 || hasil[0].kata?.includes(q.toUpperCase())) { location.hash = "p/" + hasil[0].id; return; }
+  $("#cari").value = q; kataCari = q; pilihSeri("semua"); geserKe("#perpustakaan");
+});
 
 /* ---------- panel detail ---------- */
 const CARA = {
@@ -82,32 +115,43 @@ function warnai(teks, isi = []) { // nomori baris, sorot [placeholder] / {{PLACE
   }).join("");
 }
 function placeholder(teks) {
-  return [...new Set((teks.match(/\{\{[^}]+\}\}|\[[^\]\n]{2,40}\]/g) || []).filter((m) => !/^\[(CEK|CEK MANUAL)\]$/.test(m)))].slice(0, 12);
+  return [...new Set((teks.match(/\{\{[^}]+\}\}|\[[^\]\n]{2,40}\]/g) || []).filter((m) => !/^\[(CEK|CEK MANUAL|BELUM DIPUTUSKAN|HARGA|NAMA-01|HP-01|NIK)\]$/.test(m)))].slice(0, 12);
 }
 let fokusSebelum = null, isian = {};
 function terisi(t) { for (const [k, v] of Object.entries(isian)) if (v) t = t.split(k).join(v); return t; }
 $("#detail-ganti").addEventListener("input", (e) => {
   const inp = e.target.closest("input[data-ph]"); if (!inp) return;
   isian[inp.dataset.ph] = inp.value.trim();
-  const p = DATA.find((x) => "#p/" + x.id === location.hash); if (!p) return;
-  $("#detail-prompt").innerHTML = warnai(terisi(p.prompt), Object.values(isian).filter(Boolean));
+  const p = cariId(idHash()); if (!p) return;
+  const nilai = Object.values(isian).filter(Boolean);
+  if (p.isi) $("#detail-isi").querySelectorAll("pre").forEach((el) => (el.innerHTML = warnai(terisi(el.dataset.teks), nilai)));
+  else $("#detail-prompt").innerHTML = warnai(terisi(p.prompt), nilai);
   $("#salin").textContent = "Salin prompt"; $("#salin").classList.remove("ok");
 });
 function bukaDetail(id) {
-  const p = DATA.find((x) => x.id === id); if (!p) return;
+  const p = cariId(id); if (!p) return;
   const s = SERI[p.seri];
   const d = $("#detail");
   d.style.setProperty("--w", s.warna);
   $("#detail-seri").textContent = "./" + s.kode;
   $("#detail-judul").textContent = p.judul;
-  $("#detail-label").textContent = "📌 " + p.label;
+  $("#detail-label").textContent = (p.kata ? "💬 " + p.kata.join(" / ") + " · " : "📌 ") + p.label;
   $("#detail-file").textContent = p.id + ".txt";
-  $("#detail-prompt").innerHTML = warnai(p.prompt);
-  const ph = placeholder(p.prompt);
-  $("#detail-ganti-blok").hidden = !ph.length;
+  $("#detail-prompt").innerHTML = p.isi ? "" : warnai(p.prompt);
+  $("#detail-editor").hidden = $("#detail-cara-blok").hidden = !!p.isi;
+  $("#detail-isi").innerHTML = p.isi || "";
+  $("#detail-isi").querySelectorAll("pre").forEach((el) => (el.innerHTML = warnai(el.dataset.teks)));
+  const ph = p.isi && !p.isi.includes("<pre") ? [] : placeholder(p.prompt);
+  const blok = $("#detail-ganti-blok");
+  blok.hidden = !ph.length; blok.open = !p.isi; $("#detail-ganti-jumlah").textContent = ph.length + " bagian";
+  if (p.isi) $("#detail-isi").before(blok); else $("#detail-editor").after(blok); // banyak prompt: isi dulu di atas
+  const langkah = [...$("#detail-isi").querySelectorAll(".editor")];
+  langkah.forEach((el, i) => (el.id = "langkah-" + (i + 1)));
+  $("#detail-langkah").hidden = langkah.length < 3;
+  $("#detail-langkah").innerHTML = langkah.map((el, i) => `<button type="button" data-ke="${i + 1}" aria-label="${esc($(".editor-atas span", el).textContent)}">${i + 1}</button>`).join("");
   isian = {};
   $("#detail-ganti").innerHTML = ph.map((m, i) => `<li><label for="isi-${i}"><code>${esc(m)}</code></label><input id="isi-${i}" type="text" data-ph="${esc(m)}" placeholder="isi dengan datamu sendiri" autocomplete="off"></li>`).join("");
-  $("#detail-cara").innerHTML = CARA[p.seri].map((c) => `<li>${esc(c)}</li>`).join("");
+  $("#detail-cara").innerHTML = (CARA[p.seri] || []).map((c) => `<li>${esc(c)}</li>`).join("");
   const tentang = p.tentang || [];
   $("#detail-tentang-blok").hidden = !tentang.length && !p.halaman;
   $("#detail-tentang").innerHTML = tentang.map((t) => `<p>${esc(t)}</p>`).join("") +
@@ -141,7 +185,7 @@ addEventListener("keydown", (e) => {
   if ($("#detail").hidden) return;
   if (e.key === "Escape") keluar();
   if (e.key === "Tab") { // jebak fokus di panel
-    const f = [...$("#detail").querySelectorAll("button, a[href]")].filter((x) => x.offsetParent);
+    const f = [...$("#detail").querySelectorAll("button, a[href], input, summary")].filter((x) => x.offsetParent);
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
     else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
   }
@@ -152,8 +196,22 @@ async function salinTeks(t) {
   catch { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; }
 }
 $("#salin").addEventListener("click", async () => {
-  const p = DATA.find((x) => "#p/" + x.id === location.hash); if (!p) return;
+  const p = cariId(idHash()); if (!p) return;
   if (await salinTeks(terisi(p.prompt))) { $("#salin").textContent = "Tersalin ✓"; $("#salin").classList.add("ok"); toast("Prompt tersalin. Tinggal tempel di Claude."); }
+});
+$("#detail-isi").addEventListener("click", async (e) => { // tombol salin per blok
+  const b = e.target.closest(".salin"); if (!b) return;
+  const awal = b.textContent, t = b.closest(".editor, .perintah > div").querySelector("[data-teks]").dataset.teks;
+  if (awal === "Tersalin ✓" || !(await salinTeks(terisi(t)))) return;
+  b.textContent = "Tersalin ✓"; b.classList.add("ok");
+  const no = +(b.closest(".editor")?.id.split("-")[1] || 0), tombol = $(`#detail-langkah [data-ke="${no}"]`);
+  if (tombol) { tombol.classList.add("sudah"); tombol.textContent = "✓"; tombol.setAttribute("aria-label", tombol.getAttribute("aria-label").replace(/, sudah disalin$/, "") + ", sudah disalin"); }
+  const urut = /\d dari \d/.test($(".editor-atas span", b.closest(".editor") || document)?.textContent || "") && $("#langkah-" + (no + 1));
+  toast(urut ? `Prompt ${no} tersalin. Tempel di AI-mu, lalu lanjut ke prompt ${no + 1}.` : "Tersalin. Tinggal tempel.");
+  setTimeout(() => { b.textContent = awal; b.classList.remove("ok"); }, 1800);
+});
+$("#detail-langkah").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ke]"); if (b) $("#langkah-" + b.dataset.ke).scrollIntoView({ behavior: gerakOk ? "smooth" : "auto", block: "start" });
 });
 $("#bagikan").addEventListener("click", async () => {
   const url = location.href;
@@ -367,4 +425,10 @@ if (gerakOk) {
 } else {
   $(".status-dekripsi b").textContent = "100%";
 }
+/* ---------- unduhan: link #unduh-… membuka barisnya; tombol untuk perangkat ini didahulukan ---------- */
+const bukaUnduh = () => { if (/^#unduh-[a-z]+$/.test(location.hash)) geserKe(location.hash); };
+addEventListener("hashchange", () => setTimeout(bukaUnduh, 80));
+if (document.readyState === "complete") bukaUnduh(); else addEventListener("load", bukaUnduh);
+const PERANGKAT = /Android/.test(navigator.userAgent) ? "Android" : /Windows/.test(navigator.userAgent) ? "Windows" : /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? "MacBook" : "";
+if (PERANGKAT) document.querySelectorAll(".unduh-btn").forEach((b) => b.classList.toggle("cocok", $("b", b).textContent.startsWith(PERANGKAT)));
 dariHash();

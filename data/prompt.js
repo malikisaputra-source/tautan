@@ -416,16 +416,6 @@ window.PROMPT = [
   "halaman": "prompt/script.html"
  },
  {
-  "id": "skill",
-  "seri": "tutor",
-  "namaSeri": "Tutor AI Praktis",
-  "judul": "Cara pasang skill Claude: xlsx dan frontend-design",
-  "label": "Prompt lengkap",
-  "prompt": "<tugas>\nAku baru mulai pakai Claude. Jelaskan cara memasang dan memakai skill \"xlsx\" dan \"frontend-design\" dari repo github.com/anthropics/skills, langkah demi langkah untuk pemula, di Claude.ai (web/HP) dan Claude Code.\n</tugas>\n\n<format>\nDaftar bernomor, satu langkah per baris, sebutkan nama menu persis seperti di aplikasi. Akhiri dengan satu contoh permintaan untuk masing-masing skill.\n</format>\n\n<uji>\nKalau kamu tidak yakin nama menunya di versi terbaru, bilang terus terang dan sarankan cara mengeceknya.\n</uji>",
-  "tentang": [],
-  "halaman": "prompt/skill.html"
- },
- {
   "id": "variasi",
   "seri": "tutor",
   "namaSeri": "Tutor AI Praktis",

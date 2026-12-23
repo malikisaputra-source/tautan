@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202611250030">
+<link rel="stylesheet" href="style.css?v=202612231630">
 </head>
 <body class="hal-beranda">
 <a class="lewati" href="#perpustakaan">Langsung ke prompt</a>
@@ -25,7 +25,7 @@
   <nav aria-label="Navigasi utama">
     <a href="academy/">Academy</a>
     <a href="alat/">Alat Web</a>
-    <a href="#unduh-studio">Unduh</a>
+    <a href="#unduh">Unduh</a>
     <a class="nav-kode" href="kode/">Source Code</a>
     <a href="skill/">Skill</a>
     <a href="prd/">PRD</a>
@@ -35,30 +35,6 @@
 </header>
 
 <main>
-<!-- Kelas offline Rakn Academy (27 Nov 2026) -->
-<a class="yt-kartu kl-kartu" href="academy/" aria-label="Rakn Academy">
-  <span class="yt-ik" aria-hidden="true" style="background:linear-gradient(180deg,#070B4F,#3346F5)"><img src="academy/logo.svg" alt="" width="44" height="44" style="border-radius:12px"></span>
-  <span class="yt-teks"><small>Academy · offline · Bogor · 19–20 Des</small><b>Rakn Academy: bangun tim AI agency-mu sendiri</b></span>
-  <span class="yt-aksi" aria-hidden="true">Lihat →</span>
-</a>
-<!-- YouTube Kelas AI Gratis #01 (27 Nov 2026) -->
-<a class="yt-kartu" href="https://youtu.be/Y7J3vRb-NRU" target="_blank" rel="noopener" aria-label="Tonton Kelas AI Gratis #01 di YouTube">
-  <span class="yt-ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
-  <span class="yt-teks"><small>YouTube · Kelas AI Gratis #01</small><b>Jadi Clipper Tanpa Jago Ngedit: Auto Clipper AI Gratis dari Nol</b></span>
-  <span class="yt-aksi" aria-hidden="true">Tonton →</span>
-</a>
-<style>
-.yt-kartu{display:flex;align-items:center;gap:14px;max-width:1100px;margin:88px auto 0;width:calc(100% - 32px);padding:14px 18px;border-radius:16px;border:1px solid rgba(255,70,70,.35);background:linear-gradient(120deg,rgba(255,40,40,.14),rgba(255,255,255,.03));color:inherit;text-decoration:none;position:relative;z-index:2;transition:border-color .2s,transform .2s}
-.kl-kartu{border-color:rgba(91,107,255,.45);background:linear-gradient(120deg,rgba(59,75,255,.2),rgba(255,255,255,.03))}
-.kl-kartu+.yt-kartu{margin-top:10px}
-.yt-kartu:hover{border-color:rgba(255,70,70,.7);transform:translateY(-2px)}
-.yt-ik{flex:none;width:44px;height:44px;border-radius:12px;background:#ff0033;color:#fff;display:grid;place-items:center}
-.yt-teks{display:grid;gap:2px;min-width:0}
-.yt-teks small{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.7}
-.yt-teks b{font-size:15px;line-height:1.35}
-.yt-aksi{margin-left:auto;flex:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:#fff;color:#05060a}
-@media (max-width:600px){.yt-kartu{margin-top:76px}.yt-aksi{display:none}}
-</style>
 <!-- HERO: editorial + potret + cakrawala -->
 <section class="b-hero" aria-labelledby="judul-hero">
   <div class="b-cakrawala" aria-hidden="true"><canvas class="b-langit" id="b-langit"></canvas><div class="b-pendar"></div></div>
@@ -74,7 +50,13 @@
         <span class="baris"><span class="kata">semuanya</span> <span class="kata">ada</span> <span class="kata aksen">di</span> <span class="kata aksen">sini.</span></span>
         <span class="baris"><span class="kata aksen2">Gratis.</span> <span class="kata">Lengkap.</span></span>
       </h1>
-      <p class="sub">Source code, prompt, dan alat yang aku pakai di TikTok &amp; Reels. Pilih yang kamu cari:</p>
+      <p class="sub">Source code, prompt, dan alat yang aku pakai di TikTok &amp; Reels. Ketik kata yang aku sebut di video.</p>
+      <form class="b-tanya" id="tanya" role="search">
+        <label class="cari"><span class="sr">Cari kata kunci dari video</span><span class="tanda" aria-hidden="true">&gt;_</span>
+          <input id="tanya-kata" type="search" placeholder="misalnya: struk" autocomplete="off" autocapitalize="off" enterkeyhint="search"></label>
+        <ul class="tanya-hasil" id="tanya-hasil" aria-label="Hasil pencarian" hidden></ul>
+        <p class="tanya-coba" id="tanya-coba"><span>Coba:</span></p>
+      </form>
     </div>
     <figure class="b-potret">
       <div class="b-potret-bingkai">
@@ -112,111 +94,6 @@
   <div class="gulir" aria-hidden="true"><span>GULIR</span><i></i></div>
 </section>
 
-<!-- CUPLIKAN PER PINTU -->
-<!-- Komunitas Discord (16 Nov 2026) -->
-<a class="discord-kartu" href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener" aria-label="Gabung Komunitas Discord Maliki Studio Lab">
-  <img src="discord-ikon.png" alt="" width="56" height="56">
-  <span class="discord-teks"><b>Gabung Komunitas Discord</b><small>Maliki Studio Lab · uji coba aplikasi sebelum rilis, diskusi, kelas tutor</small></span>
-  <span class="discord-aksi" aria-hidden="true">Gabung →</span>
-</a>
-
-<!-- Unduh Studio Maliki 3.3.9 (dipindah ke bawah hero agar judul utama tetap di atas) -->
-<section class="unduh-studio" id="unduh-studio" data-slug="studio-maliki" aria-labelledby="judul-unduh">
-  <div class="unduh-kepala">
-    <p class="unduh-tag"><span class="titik"></span>baru · studio maliki 3.3.9</p>
-    <h2 id="judul-unduh">Auto clipper gratis, langsung di perangkatmu</h2>
-    <p class="unduh-sub">Video panjang jadi klip 9:16, bingkai ikut orang yang bicara, subtitle + emoji, B-roll, gaya Hook Neon &amp; Kertas Sobek. Pasang tanpa Terminal.</p>
-  </div>
-  <div class="unduh-tombol">
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/v3.3.9/Studio-Maliki-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>Apple Silicon · .dmg · ±190 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/v3.3.9/KlipHP-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±83 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/v3.3.9/Studio-Maliki-Windows.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>Windows 10/11 · .exe</small></a>
-  </div>
-  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/v3.3.9">Cara pasang &amp; catatan rilis →</a> · Masih bingung cara pasangnya? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Gratis untuk kontenmu sendiri, dilarang dijual lagi.</p>
-</section>
-
-<section class="unduh-studio" id="unduh-agen" data-slug="maliki-agent" aria-labelledby="judul-agen">
-  <div class="unduh-kepala">
-    <p class="unduh-tag"><span class="titik"></span>baru · maliki agent</p>
-    <h2 id="judul-agen">AI Agent gratis, di laptop &amp; HP</h2>
-    <p class="unduh-sub">48 template agen, perusahaan 10 agen sekali klik, kantor 3D 2 lantai, tim tetap kerja walau layar mati. Pakai kunci Gemini gratis milikmu.</p>
-  </div>
-  <div class="unduh-tombol">
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/maliki-agent-v0.2/Maliki-Agent-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>Apple Silicon · .dmg · ±47 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/maliki-agent-v0.2/MalikiAgent-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±8 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/maliki-agent-v0.2/Maliki-Agent-Windows.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>Windows 10/11 · .exe · ±22 MB</small></a>
-  </div>
-  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/maliki-agent-v0.2">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
-</section>
-
-<section class="unduh-studio" id="unduh-web" data-slug="maliki-web" aria-labelledby="judul-unduh-web">
-  <div class="unduh-kepala">
-    <p class="unduh-tag"><span class="titik"></span>baru · maliki web</p>
-    <h2 id="judul-unduh-web">Bikin website usaha, gratis di laptop &amp; HP</h2>
-    <p class="unduh-sub">Landing, katalog/menu, atau link-in-bio dengan AI milikmu. 6 gaya, ekspor ZIP siap unggah, plus 31 template website &amp; webapp dari /kode. Baru 0.1.2: tombol Hubungkan akun Claude, ChatGPT &amp; OpenCode (laptop), Gemini gratis 3 langkah, pesan galat lengkap dengan cara memperbaikinya.</p>
-  </div>
-  <div class="unduh-tombol">
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Web-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>.zip · ±0,6 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Web-0.1.2.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±3,3 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Web-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>.zip · diuji otomatis di Windows</small></a>
-  </div>
-  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/alat-konten-web-v0.1.2">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
-</section>
-
-<section class="unduh-studio" id="unduh-suara" data-slug="maliki-konten-suara" aria-labelledby="judul-unduh-suara">
-  <div class="unduh-kepala">
-    <p class="unduh-tag"><span class="titik"></span>baru · maliki konten suara</p>
-    <h2 id="judul-unduh-suara">Ide, naskah, caption, sampai voice over</h2>
-    <p class="unduh-sub">Topik jadi 10 hook, naskah, caption + hashtag, lalu suara WAV + subtitle SRT. Suara bawaan perangkat atau AI lokal VoxCPM2. Baru 0.1.2: tombol Hubungkan akun Claude, ChatGPT &amp; OpenCode (laptop), Gemini gratis 3 langkah, pesan galat lengkap dengan cara memperbaikinya.</p>
-  </div>
-  <div class="unduh-tombol">
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Konten-Suara-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>.zip · ±0,7 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Konten-Suara-0.1.2.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±3,3 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Konten-Suara-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>.zip · diuji otomatis di Windows</small></a>
-  </div>
-  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/alat-konten-web-v0.1.2">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
-</section>
-<section class="unduh-studio" id="unduh-edit" data-slug="edit-maliki" aria-labelledby="judul-unduh-edit">
-  <div class="unduh-kepala">
-    <p class="unduh-tag"><span class="titik"></span>baru · edit maliki 0.1.1</p>
-    <h2 id="judul-unduh-edit">Satu video mentah, jadi banyak gaya edit</h2>
-    <p class="unduh-sub">Jeda &amp; "eh/em" dibuang otomatis, caption per kata, 27 gaya tata letak siap tayang. Lokal dan gratis; AI opsional pakai milikmu sendiri.</p>
-  </div>
-  <div class="unduh-tombol">
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/edit-maliki-v0.1/Edit-Maliki-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>Apple Silicon · .dmg · ±169 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/edit-maliki-v0.1/Edit-Maliki-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±14 MB</small></a>
-    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/edit-maliki-v0.1/Edit-Maliki-Windows.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>.exe · ±121 MB · belum diuji di laptop Windows</small></a>
-  </div>
-  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/edit-maliki-v0.1">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
-</section>
-
-
-<section class="cuplik" aria-labelledby="judul-cuplik">
-  <h2 id="judul-cuplik" class="sr">Cuplikan terbaru</h2>
-  <div class="cuplik-kol">
-    <div class="cuplik-kepala"><b>Template unggulan</b><a href="kode/">Semua source code →</a></div>
-    <div class="cuplik-tpl" id="cuplik-tpl"></div>
-  </div>
-  <div class="cuplik-kol">
-    <div class="cuplik-kepala"><b>Skill AI teratas</b><a href="skill/">Perpustakaan skill →</a></div>
-    <ol class="cuplik-skill" id="cuplik-skill"></ol>
-  </div>
-</section>
-
-<!-- PERNYATAAN DECRYPT -->
-<section class="pernyataan" aria-label="Prinsip">
-  <p class="eyebrow">// prinsip studio</p>
-  <p class="dekripsi" data-teks="Aku nggak jual prompt. Aku pakai sendiri, lalu aku bagi.">Aku nggak jual prompt. Aku pakai sendiri, lalu aku bagi.</p>
-  <p class="status-dekripsi" aria-hidden="true">MEMBUKA <b>0%</b></p>
-</section>
-
-<!-- SERI: daftar bernomor -->
-<section id="seri" class="b-seri" aria-labelledby="judul-seri">
-  <p class="eyebrow">// seri</p>
-  <h2 id="judul-seri" class="judul-bagian" data-pecah>Pilih jalurmu. <span class="redup">Tiap seri, langkahnya urut.</span></h2>
-  <ol class="b-daftar-seri" id="kartu-seri"></ol>
-</section>
-
 <!-- PERPUSTAKAAN: ruang kerja ala IDE -->
 <section id="perpustakaan" class="b-pustaka" aria-labelledby="judul-pustaka">
   <p class="eyebrow">// perpustakaan prompt</p>
@@ -226,7 +103,7 @@
     <div class="terminal-atas" aria-hidden="true"><i></i><i></i><i></i><span>prompts — maliki studio</span></div>
     <div class="b-ide-badan">
       <aside class="b-ide-sisi" aria-label="Seri">
-        <p class="b-ide-judul">explorer</p>
+        <p class="b-ide-judul">kategori</p>
         <div class="b-ide-seri" id="chip" role="group" aria-label="Saring per seri"></div>
       </aside>
       <div class="b-ide-utama">
@@ -234,7 +111,7 @@
           <label class="cari">
             <span class="sr">Cari prompt</span>
             <span class="tanda" aria-hidden="true">$ grep</span>
-            <input id="cari" type="search" placeholder="cari: caption, excel, CV, kasbon…" autocomplete="off" aria-keyshortcuts="Meta+K Control+K">
+            <input id="cari" type="search" placeholder="ketik kata: caption, excel, CV…" autocomplete="off" aria-keyshortcuts="Meta+K Control+K">
             <kbd class="b-kbd" aria-hidden="true">⌘K</kbd>
           </label>
         </div>
@@ -256,6 +133,148 @@
     <li><b>02</b><h3>Ganti</h3><p>Ubah yang di [kurung] atau {{KURUNG}} jadi data usahamu sendiri.</p></li>
     <li><b>03</b><h3>Jalankan</h3><p>Tempel di Claude (atau AI lain). Kalau hasilnya aneh, tonton lagi videonya.</p></li>
   </ol>
+</section>
+
+<!-- UNDUH: tiap aplikasi satu baris, dibuka saat diklik atau lewat link #unduh-… -->
+<section class="b-unduh" id="unduh" aria-labelledby="judul-aplikasi">
+  <p class="eyebrow">// unduh aplikasi</p>
+  <h2 id="judul-aplikasi" class="judul-bagian" data-pecah>Lima aplikasi gratis. <span class="redup">Pilih yang kamu butuh.</span></h2>
+<details class="unduh-studio" id="unduh-studio" data-slug="studio-maliki" open>
+  <summary class="unduh-kepala">
+    <p class="unduh-tag"><span class="titik"></span>baru · studio maliki 3.3.9</p>
+    <h2 id="judul-unduh">Auto clipper gratis, langsung di perangkatmu</h2>
+  </summary>
+  <div class="unduh-isi">
+    <p class="unduh-sub">Video panjang jadi klip 9:16, bingkai ikut orang yang bicara, subtitle + emoji, B-roll, gaya Hook Neon &amp; Kertas Sobek. Pasang tanpa Terminal.</p>
+  <div class="unduh-tombol">
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/v3.3.9/Studio-Maliki-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>Apple Silicon · .dmg · ±190 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/v3.3.9/KlipHP-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±83 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/v3.3.9/Studio-Maliki-Windows.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>Windows 10/11 · .exe</small></a>
+  </div>
+  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/v3.3.9">Cara pasang &amp; catatan rilis →</a> · Masih bingung cara pasangnya? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Gratis untuk kontenmu sendiri, dilarang dijual lagi.</p>
+  </div>
+</details>
+<details class="unduh-studio" id="unduh-agen" data-slug="maliki-agent">
+  <summary class="unduh-kepala">
+    <p class="unduh-tag"><span class="titik"></span>baru · maliki agent</p>
+    <h2 id="judul-agen">AI Agent gratis, di laptop &amp; HP</h2>
+  </summary>
+  <div class="unduh-isi">
+    <p class="unduh-sub">48 template agen, perusahaan 10 agen sekali klik, kantor 3D 2 lantai, tim tetap kerja walau layar mati. Pakai kunci Gemini gratis milikmu.</p>
+  <div class="unduh-tombol">
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/maliki-agent-v0.2/Maliki-Agent-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>Apple Silicon · .dmg · ±47 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/maliki-agent-v0.2/MalikiAgent-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±8 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/maliki-agent-v0.2/Maliki-Agent-Windows.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>Windows 10/11 · .exe · ±22 MB</small></a>
+  </div>
+  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/maliki-agent-v0.2">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
+  </div>
+</details>
+<details class="unduh-studio" id="unduh-web" data-slug="maliki-web">
+  <summary class="unduh-kepala">
+    <p class="unduh-tag"><span class="titik"></span>baru · maliki web</p>
+    <h2 id="judul-unduh-web">Bikin website usaha, gratis di laptop &amp; HP</h2>
+  </summary>
+  <div class="unduh-isi">
+    <p class="unduh-sub">Landing, katalog/menu, atau link-in-bio dengan AI milikmu. 6 gaya, ekspor ZIP siap unggah, plus 31 template website &amp; webapp dari /kode. Baru 0.1.2: tombol Hubungkan akun Claude, ChatGPT &amp; OpenCode (laptop), Gemini gratis 3 langkah, pesan galat lengkap dengan cara memperbaikinya.</p>
+  <div class="unduh-tombol">
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Web-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>.zip · ±0,6 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Web-0.1.2.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±3,3 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Web-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>.zip · diuji otomatis di Windows</small></a>
+  </div>
+  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/alat-konten-web-v0.1.2">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
+  </div>
+</details>
+<details class="unduh-studio" id="unduh-suara" data-slug="maliki-konten-suara">
+  <summary class="unduh-kepala">
+    <p class="unduh-tag"><span class="titik"></span>baru · maliki konten suara</p>
+    <h2 id="judul-unduh-suara">Ide, naskah, caption, sampai voice over</h2>
+  </summary>
+  <div class="unduh-isi">
+    <p class="unduh-sub">Topik jadi 10 hook, naskah, caption + hashtag, lalu suara WAV + subtitle SRT. Suara bawaan perangkat atau AI lokal VoxCPM2. Baru 0.1.2: tombol Hubungkan akun Claude, ChatGPT &amp; OpenCode (laptop), Gemini gratis 3 langkah, pesan galat lengkap dengan cara memperbaikinya.</p>
+  <div class="unduh-tombol">
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Konten-Suara-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>.zip · ±0,7 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Konten-Suara-0.1.2.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±3,3 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/alat-konten-web-v0.1.2/Maliki-Konten-Suara-0.1.2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>.zip · diuji otomatis di Windows</small></a>
+  </div>
+  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/alat-konten-web-v0.1.2">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
+  </div>
+</details>
+<details class="unduh-studio" id="unduh-edit" data-slug="edit-maliki">
+  <summary class="unduh-kepala">
+    <p class="unduh-tag"><span class="titik"></span>baru · edit maliki 0.1.1</p>
+    <h2 id="judul-unduh-edit">Satu video mentah, jadi banyak gaya edit</h2>
+  </summary>
+  <div class="unduh-isi">
+    <p class="unduh-sub">Jeda &amp; "eh/em" dibuang otomatis, caption per kata, 27 gaya tata letak siap tayang. Lokal dan gratis; AI opsional pakai milikmu sendiri.</p>
+  <div class="unduh-tombol">
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/edit-maliki-v0.1/Edit-Maliki-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.3-4zM14.1 5.6A4 4 0 0 0 15 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg><b>MacBook</b><small>Apple Silicon · .dmg · ±169 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/edit-maliki-v0.1/Edit-Maliki-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17zM6 8.5a6 6 0 0 1 12 0zM8 4l1.3 2M16 4l-1.3 2M3.5 10v5M20.5 10v5M9 18.5V21M15 18.5V21"/><circle cx="9.5" cy="6.5" r=".6"/><circle cx="14.5" cy="6.5" r=".6"/></svg><b>Android</b><small>Android 10+ · .apk · ±14 MB</small></a>
+    <a class="unduh-btn" href="https://github.com/malikisaputra-source/unduh/releases/download/edit-maliki-v0.1/Edit-Maliki-Windows.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg><b>Windows <em>uji coba</em></b><small>.exe · ±121 MB · belum diuji di laptop Windows</small></a>
+  </div>
+  <p class="unduh-kecil"><a href="https://github.com/malikisaputra-source/unduh/releases/tag/edit-maliki-v0.1">Cara pasang &amp; catatan rilis →</a> · Masih bingung? <a href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener">Tanya di Discord →</a> · Template oleh Maliki Saputra. Gratis untuk usahamu sendiri, dilarang dijual lagi.</p>
+  </div>
+</details>
+</section>
+
+<!-- CUPLIKAN PER PINTU -->
+<!-- Komunitas Discord (16 Nov 2026) -->
+<a class="discord-kartu" href="https://discord.gg/4SwR9b8Myz" target="_blank" rel="noopener" aria-label="Gabung Komunitas Discord Maliki Studio Lab">
+  <img src="discord-ikon.png" alt="" width="56" height="56">
+  <span class="discord-teks"><b>Gabung Komunitas Discord</b><small>Maliki Studio Lab · uji coba aplikasi sebelum rilis, diskusi, kelas tutor</small></span>
+  <span class="discord-aksi" aria-hidden="true">Gabung →</span>
+</a>
+
+
+
+
+<section class="cuplik" aria-labelledby="judul-cuplik">
+  <h2 id="judul-cuplik" class="sr">Cuplikan terbaru</h2>
+  <div class="cuplik-kol">
+    <div class="cuplik-kepala"><b>Template unggulan</b><a href="kode/">Semua source code →</a></div>
+    <div class="cuplik-tpl" id="cuplik-tpl"></div>
+  </div>
+  <div class="cuplik-kol">
+    <div class="cuplik-kepala"><b>Skill AI teratas</b><a href="skill/">Perpustakaan skill →</a></div>
+    <ol class="cuplik-skill" id="cuplik-skill"></ol>
+  </div>
+</section>
+
+<!-- Kelas offline Rakn Academy (27 Nov 2026) -->
+<a class="yt-kartu kl-kartu" href="academy/" aria-label="Rakn Academy">
+  <span class="yt-ik" aria-hidden="true" style="background:linear-gradient(180deg,#070B4F,#3346F5)"><img src="academy/logo.svg" alt="" width="44" height="44" style="border-radius:12px"></span>
+  <span class="yt-teks"><small>Academy · offline · Bogor · 19–20 Des</small><b>Rakn Academy: bangun tim AI agency-mu sendiri</b></span>
+  <span class="yt-aksi" aria-hidden="true">Lihat →</span>
+</a>
+<!-- YouTube Kelas AI Gratis #01 (27 Nov 2026) -->
+<a class="yt-kartu" href="https://youtu.be/Y7J3vRb-NRU" target="_blank" rel="noopener" aria-label="Tonton Kelas AI Gratis #01 di YouTube">
+  <span class="yt-ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+  <span class="yt-teks"><small>YouTube · Kelas AI Gratis #01</small><b>Jadi Clipper Tanpa Jago Ngedit: Auto Clipper AI Gratis dari Nol</b></span>
+  <span class="yt-aksi" aria-hidden="true">Tonton →</span>
+</a>
+<style>
+.yt-kartu{display:flex;align-items:center;gap:14px;max-width:1100px;margin:88px auto 0;width:calc(100% - 32px);padding:14px 18px;border-radius:16px;border:1px solid rgba(255,70,70,.35);background:linear-gradient(120deg,rgba(255,40,40,.14),rgba(255,255,255,.03));color:inherit;text-decoration:none;position:relative;z-index:2;transition:border-color .2s,transform .2s}
+.kl-kartu{border-color:rgba(91,107,255,.45);background:linear-gradient(120deg,rgba(59,75,255,.2),rgba(255,255,255,.03))}
+.kl-kartu+.yt-kartu{margin-top:10px}
+.yt-kartu:hover{border-color:rgba(255,70,70,.7);transform:translateY(-2px)}
+.yt-ik{flex:none;width:44px;height:44px;border-radius:12px;background:#ff0033;color:#fff;display:grid;place-items:center}
+.yt-teks{display:grid;gap:2px;min-width:0}
+.yt-teks small{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.7}
+.yt-teks b{font-size:15px;line-height:1.35}
+.yt-aksi{margin-left:auto;flex:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:#fff;color:#05060a}
+@media (max-width:600px){.yt-kartu{margin-top:76px}.yt-aksi{display:none}}
+</style>
+<!-- SERI: daftar bernomor -->
+<section id="seri" class="b-seri" aria-labelledby="judul-seri">
+  <p class="eyebrow">// seri</p>
+  <h2 id="judul-seri" class="judul-bagian" data-pecah>Pilih jalurmu. <span class="redup">Tiap seri, langkahnya urut.</span></h2>
+  <ol class="b-daftar-seri" id="kartu-seri"></ol>
+</section>
+
+<!-- PERNYATAAN DECRYPT -->
+<section class="pernyataan" aria-label="Prinsip">
+  <p class="eyebrow">// prinsip studio</p>
+  <p class="dekripsi" data-teks="Aku nggak jual prompt. Aku pakai sendiri, lalu aku bagi.">Aku nggak jual prompt. Aku pakai sendiri, lalu aku bagi.</p>
+  <p class="status-dekripsi" aria-hidden="true">MEMBUKA <b>0%</b></p>
 </section>
 
 <!-- BIKININ DONG -->
@@ -328,16 +347,18 @@
   </div>
   <h2 id="detail-judul"></h2>
   <p class="detail-label" id="detail-label"></p>
-  <div class="editor">
+  <nav class="detail-langkah" id="detail-langkah" aria-label="Lompat ke prompt" hidden></nav>
+  <div class="detail-isi" id="detail-isi"></div>
+  <div class="editor" id="detail-editor">
     <div class="editor-atas"><span id="detail-file">prompt.txt</span><button class="salin" id="salin" type="button">Salin prompt</button></div>
     <pre id="detail-prompt"></pre>
   </div>
-  <div class="detail-blok" id="detail-ganti-blok">
-    <h3>Yang perlu kamu ganti</h3>
-    <p class="b-isi-ket">Isi di sini, prompt di atas langsung ikut berubah. Tombol Salin menyalin versi yang sudah kamu isi.</p>
+  <details class="detail-blok" id="detail-ganti-blok">
+    <summary>Isi dengan datamu <small id="detail-ganti-jumlah"></small></summary>
+    <p class="b-isi-ket">Isi sekali di sini, semua prompt langsung ikut berubah. Tombol Salin menyalin versi yang sudah kamu isi.</p>
     <ul id="detail-ganti" class="b-isi"></ul>
-  </div>
-  <div class="detail-blok">
+  </details>
+  <div class="detail-blok" id="detail-cara-blok">
     <h3>Cara pakai</h3>
     <ol id="detail-cara"></ol>
   </div>
@@ -352,17 +373,18 @@
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/prompt.js?v=202611081700"></script>
+<script src="data/prompt.js?v=202612231430"></script>
+<script src="data/kata.js?v=202612231430"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="live.js?v=202611150630" defer></script>
 <script src="data/ringkas.js?v=202611121800"></script>
 <script src="data/skill.js?v=202611121800"></script>
-<script src="app.js?v=202611121800"></script>
+<script src="app.js?v=202612231640"></script>
 <script src="kode/hitung.js?v=202611150630"></script>
 <script src="kode/gerbang.js?v=202611161900"></script>
-<script src="unduh-beranda.js?v=202611161900"></script>
+<script src="unduh-beranda.js?v=202612231600"></script>
 <p class="live live-melayang" data-live hidden aria-live="polite" title="Kunjungan: klik link bio Instagram sejak 1 Jan 2026 + kunjungan situs sejak 10 Nov 2026"><span class="live-titik" aria-hidden="true"></span><span class="live-label">LIVE</span><span><b data-live-k>0</b> kunjungan</span><span class="live-pisah" aria-hidden="true">·</span><span><b data-live-u>0</b> unduhan</span></p>
 </body>
 </html>

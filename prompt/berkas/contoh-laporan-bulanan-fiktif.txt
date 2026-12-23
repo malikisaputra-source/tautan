@@ -1,0 +1,17 @@
+LAPORAN BULANAN — KEDAI KOPI SENJA, BOGOR (DATA FIKTIF untuk latihan)
+Periode: November 2026 (pembanding: Oktober 2026)
+
+PENJUALAN PER MINGGU (Rp)
+Minggu 1 (2–8 Nov): 9.850.000
+Minggu 2 (9–15 Nov): 10.200.000
+Minggu 3 (16–22 Nov): 16.400.000   <- termasuk pesanan kantor sekali (catering rapat) 6.000.000
+Minggu 4 (23–30 Nov): 10.900.000
+TOTAL NOVEMBER: 48.350.000
+TOTAL OKTOBER: 39.800.000
+
+JUMLAH TRANSAKSI: November 1.912 | Oktober 1.705
+HPP (bahan baku): November 17.900.000 | Oktober 15.100.000
+Biaya tetap (sewa, gaji 3 karyawan, listrik): November 14.500.000 | Oktober 14.500.000
+Pelanggan member baru: November 64 | Oktober 41
+Rating Google Maps: 4,6 (Okt 4,5)
+Catatan pemilik: mau cari investor Rp150 juta untuk buka cabang kedua di dekat kampus.

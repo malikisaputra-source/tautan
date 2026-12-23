@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="790" viewBox="0 0 640 790" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#222">
+  <title>Denah tampak atas kedai kopi 3 x 6 m (1 m = 100 px)</title>
+  <defs>
+    <marker id="panah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="ujung" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M5,0 L5,10" stroke="#555" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="790" fill="#ffffff"/>
+  <text x="250" y="14" text-anchor="middle" font-size="13" font-weight="bold">DENAH KEDAI KOPI — TAMPAK ATAS (1 m = 100 px)</text>
+
+  <!-- Ruangan: x 100–400, y 60–660. Atas = dinding jendela (6 m), bawah = muka toko (0 m) -->
+  <rect x="100" y="60" width="300" height="600" fill="#faf7f0" stroke="#333" stroke-width="6"/>
+
+  <!-- Jendela (ukuran belum diukur, digambar simbolis di tengah) -->
+  <rect x="200" y="56" width="100" height="8" fill="#a9cce3" stroke="#555"/>
+  <text x="250" y="48" text-anchor="middle" font-size="10">JENDELA (lebar &amp; tinggi ambang belum diukur)</text>
+
+  <!-- Rolling door 2,5 m (posisi dalam bukaan belum dicek, digambar di tengah) -->
+  <line x1="125" y1="660" x2="375" y2="660" stroke="#faf7f0" stroke-width="7"/>
+  <line x1="125" y1="660" x2="375" y2="660" stroke="#888" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="250" y="680" text-anchor="middle" font-weight="bold">ROLLING DOOR 2,50 m</text>
+  <text x="250" y="694" text-anchor="middle" font-size="10">(posisi di bukaan 3 m: cek)</text>
+  <text x="250" y="712" text-anchor="middle" font-size="12" letter-spacing="3">JALAN</text>
+
+  <!-- ===== ZONA BAR (4,1–6,0 m) ===== -->
+  <!-- Meja belakang 60 cm -->
+  <rect x="103" y="63" width="294" height="57" fill="#d7c4a8" stroke="#6b4f2a"/>
+  <text x="260" y="86" text-anchor="middle" font-weight="bold">MEJA BELAKANG 60 cm</text>
+  <text x="260" y="102" text-anchor="middle" font-size="10">mesin espresso · grinder · sink · kulkas bawah</text>
+  <!-- Kotak abu-abu belum diketahui -->
+  <rect x="108" y="64" width="44" height="16" fill="#9a9a9a" stroke="#333" stroke-dasharray="3 2"/>
+  <text x="130" y="76" text-anchor="middle" font-size="9" fill="#fff">[?]</text>
+
+  <!-- Lorong barista -->
+  <text x="250" y="166" text-anchor="middle" fill="#6b4f2a">LORONG BARISTA 85 cm</text>
+
+  <!-- Meja depan: pickup + kasir, celah 70 cm -->
+  <rect x="100" y="205" width="180" height="45" fill="#c9a77c" stroke="#6b4f2a"/>
+  <text x="190" y="232" text-anchor="middle" font-weight="bold">PICKUP</text>
+  <rect x="280" y="205" width="50" height="45" fill="#8e6b43" stroke="#6b4f2a"/>
+  <text x="305" y="232" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">KASIR</text>
+  <text x="365" y="224" text-anchor="middle" font-size="9" fill="#6b4f2a">celah</text>
+  <text x="365" y="236" text-anchor="middle" font-size="9" fill="#6b4f2a">70 cm</text>
+
+  <!-- ===== ZONA PEMBELI (0–4,1 m) ===== -->
+  <!-- Tiang 30x30, 2,0–2,3 m dari muka -->
+  <rect x="100" y="430" width="30" height="30" fill="#444"/>
+  <text x="136" y="449" font-size="9">TIANG 30×30 (struktur)</text>
+
+  <!-- Meja tempel ruas belakang (2,3–4,0 m) -->
+  <rect x="103" y="260" width="37" height="170" fill="#e6d5b8" stroke="#8a6d45"/>
+  <text transform="translate(125,345) rotate(-90)" text-anchor="middle" font-size="9">MEJA TEMPEL 40 cm</text>
+  <!-- Meja tempel ruas depan (0,3–2,0 m) -->
+  <rect x="103" y="460" width="37" height="170" fill="#e6d5b8" stroke="#8a6d45"/>
+  <text transform="translate(125,545) rotate(-90)" text-anchor="middle" font-size="9">MEJA TEMPEL 40 cm</text>
+
+  <!-- 6 kursi bar -->
+  <g fill="#fff" stroke="#333" stroke-width="1.5">
+    <circle cx="165" cy="290" r="16"/>
+    <circle cx="165" cy="345" r="16"/>
+    <circle cx="165" cy="400" r="16"/>
+    <circle cx="165" cy="490" r="16"/>
+    <circle cx="165" cy="545" r="16"/>
+    <circle cx="165" cy="600" r="16"/>
+  </g>
+  <g text-anchor="middle" font-size="10">
+    <text x="165" y="294">1</text><text x="165" y="349">2</text><text x="165" y="404">3</text>
+    <text x="165" y="494">4</text><text x="165" y="549">5</text><text x="165" y="604">6</text>
+  </g>
+
+  <!-- Colokan yang sudah ada -->
+  <rect x="100" y="606" width="8" height="10" fill="#e74c3c"/>
+  <text x="112" y="645" font-size="9" fill="#e74c3c">colokan (posisi: cek)</text>
+
+  <!-- Pintu kamar mandi di dinding kanan (posisi perkiraan dari gambar) -->
+  <line x1="400" y1="430" x2="400" y2="530" stroke="#faf7f0" stroke-width="7"/>
+  <line x1="400" y1="430" x2="400" y2="530" stroke="#7a4e2d" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="412" y="470" font-weight="bold">PINTU KM</text>
+  <text x="412" y="484" font-size="10">posisi &amp; arah buka: cek</text>
+  <text x="412" y="498" font-size="10">→ kamar mandi + titik air</text>
+
+  <!-- Jalur pipa air & buang menyusuri dinding kanan -->
+  <line x1="392" y1="480" x2="392" y2="122" stroke="#2e86c1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="412" y="300" font-size="10" fill="#2e86c1">jalur pipa air &amp; buang</text>
+  <text x="412" y="313" font-size="10" fill="#2e86c1">menyusuri dinding kanan</text>
+  <text x="412" y="326" font-size="10" fill="#2e86c1">(cek kemiringan ±4–8 cm)</text>
+
+  <!-- Jalur pembeli: masuk → antre → kasir -->
+  <polyline points="355,645 355,272 312,272" fill="none" stroke="#27ae60" stroke-width="2.5" marker-end="url(#panah)"/>
+  <!-- kasir → pickup -->
+  <line x1="290" y1="262" x2="215" y2="262" stroke="#27ae60" stroke-width="2.5" marker-end="url(#panah)"/>
+  <!-- keluar -->
+  <line x1="230" y1="285" x2="230" y2="645" stroke="#e67e22" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#panah)"/>
+  <text x="362" y="600" font-size="10" fill="#27ae60">antre</text>
+  <text x="236" y="600" font-size="10" fill="#e67e22">keluar</text>
+
+  <!-- Lebar jalur bebas dari tepi kursi ke dinding kanan -->
+  <line x1="182" y1="372" x2="397" y2="372" stroke="#555" marker-start="url(#ujung)" marker-end="url(#ujung)"/>
+  <text x="300" y="366" text-anchor="middle" font-size="10">±2,15 m jalur pembeli</text>
+
+  <!-- ===== UKURAN ===== -->
+  <!-- Lebar ruangan -->
+  <line x1="100" y1="30" x2="400" y2="30" stroke="#555" marker-start="url(#ujung)" marker-end="url(#ujung)"/>
+  <text x="250" y="26" text-anchor="middle" font-weight="bold">3,00 m</text>
+
+  <!-- Panjang ruangan -->
+  <line x1="605" y1="60" x2="605" y2="660" stroke="#555" marker-start="url(#ujung)" marker-end="url(#ujung)"/>
+  <text transform="translate(598,360) rotate(-90)" text-anchor="middle" font-weight="bold">6,00 m</text>
+
+  <!-- Zona bar vs pembeli -->
+  <line x1="45" y1="60" x2="45" y2="250" stroke="#555" marker-start="url(#ujung)" marker-end="url(#ujung)"/>
+  <text transform="translate(39,155) rotate(-90)" text-anchor="middle" font-size="10">1,90 m zona bar</text>
+  <line x1="45" y1="250" x2="45" y2="660" stroke="#555" marker-start="url(#ujung)" marker-end="url(#ujung)"/>
+  <text transform="translate(39,455) rotate(-90)" text-anchor="middle" font-size="10">4,10 m zona pembeli</text>
+
+  <!-- Tiang dari muka toko -->
+  <line x1="80" y1="460" x2="80" y2="660" stroke="#555" marker-start="url(#ujung)" marker-end="url(#ujung)"/>
+  <text transform="translate(74,560) rotate(-90)" text-anchor="middle" font-size="10">2,00 m ke tiang</text>
+
+  <!-- Skala -->
+  <line x1="100" y1="735" x2="200" y2="735" stroke="#222" stroke-width="2" marker-start="url(#ujung)" marker-end="url(#ujung)"/>
+  <text x="150" y="750" text-anchor="middle" font-size="10">1 m = 100 px</text>
+
+  <!-- Legenda -->
+  <g font-size="10">
+    <circle cx="260" cy="735" r="7" fill="#fff" stroke="#333"/><text x="272" y="739">kursi bar</text>
+    <line x1="330" y1="735" x2="355" y2="735" stroke="#27ae60" stroke-width="2.5"/><text x="360" y="739">antre</text>
+    <line x1="400" y1="735" x2="425" y2="735" stroke="#e67e22" stroke-width="2.5" stroke-dasharray="7 4"/><text x="430" y="739">keluar</text>
+    <line x1="475" y1="735" x2="500" y2="735" stroke="#2e86c1" stroke-width="2" stroke-dasharray="6 4"/><text x="505" y="739">pipa</text>
+    <text x="260" y="760" fill="#555">[?] = kotak abu-abu belum diketahui · garis putus = posisi perlu dicek</text>
+  </g>
+</svg>

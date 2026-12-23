@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    {
+      "parameters": {"rule": {"interval": [{"field": "days", "triggerAtHour": 7}]}},
+      "name": "Tiap pagi 07.00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {"url": "https://www.antaranews.com/rss/tekno.xml", "options": {}},
+      "name": "Ambil berita (RSS)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {"maxItems": 5},
+      "name": "Ambil 5 teratas",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {"fieldsToAggregate": {"fieldToAggregate": [{"fieldToAggregate": "title"}, {"fieldToAggregate": "link"}]}, "options": {}},
+      "name": "Gabungkan",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "modelId": {"__rl": true, "value": "models/gemini-2.5-flash", "mode": "list"},
+        "messages": {"values": [{"content": "=Rangkum 5 berita teknologi ini jadi pesan Telegram singkat berbahasa Indonesia. Tiap berita 1 kalimat + link. Judul: {{ JSON.stringify($json.title) }} Link: {{ JSON.stringify($json.link) }}"}]},
+        "options": {}
+      },
+      "name": "Rangkum dengan Gemini",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [880, 0]
+    },
+    {
+      "parameters": {"chatId": "ISI_CHAT_ID", "text": "={{ $json.content.parts[0].text }}", "additionalFields": {"appendAttribution": false}},
+      "name": "Kirim ke Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1100, 0]
+    }
+  ],
+  "connections": {
+    "Tiap pagi 07.00": {"main": [[{"node": "Ambil berita (RSS)", "type": "main", "index": 0}]]},
+    "Ambil berita (RSS)": {"main": [[{"node": "Ambil 5 teratas", "type": "main", "index": 0}]]},
+    "Ambil 5 teratas": {"main": [[{"node": "Gabungkan", "type": "main", "index": 0}]]},
+    "Gabungkan": {"main": [[{"node": "Rangkum dengan Gemini", "type": "main", "index": 0}]]},
+    "Rangkum dengan Gemini": {"main": [[{"node": "Kirim ke Telegram", "type": "main", "index": 0}]]}
+  }
+}
